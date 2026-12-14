@@ -1,0 +1,18 @@
+hosp_id,esp_id,area_publicada,nombre_publicado,fuente_url,fecha_consulta,notas
+HOSP_12OCT,ESP_ALERGOLOGIA,medica,Alergología,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos,2026-12-14,
+HOSP_12OCT,ESP_APARATO_DIGESTIVO,medica,Aparato Digestivo,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos,2026-12-14,
+HOSP_12OCT,ESP_CARDIOLOGIA,medica,Cardiología,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos,2026-12-14,
+HOSP_12OCT,ESP_ENDOCRINOLOGIA,medica,Endocrinología y Nutrición,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos,2026-12-14,
+HOSP_12OCT,ESP_MEDICINA_INTERNA,medica,Medicina Interna,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos,2026-12-14,
+HOSP_12OCT,ESP_NEFROLOGIA,medica,Nefrología,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos,2026-12-14,
+HOSP_12OCT,ESP_NEUMOLOGIA,medica,Neumología,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos,2026-12-14,
+HOSP_12OCT,ESP_REUMATOLOGIA,medica,Reumatología,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos,2026-12-14,
+HOSP_12OCT,ESP_ANGIOLOGIA,quirurgica,ANGIOLOGIA Y CIRUGIA VASCULAR,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,
+HOSP_12OCT,ESP_CIRUGIA_GENERAL,quirurgica,Cirugía General y Aparato Digestivo,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,
+HOSP_12OCT,ESP_CIRUGIA_PLASTICA,quirurgica,Cirugía Plástica y Reparadora,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,
+HOSP_12OCT,ESP_DERMATOLOGIA,quirurgica,Dermatología Médico-Quirúrgica,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,"En este hospital figura en el área quirúrgica"
+HOSP_12OCT,ESP_NEUROCIRUGIA,quirurgica,Neurocirugía,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,
+HOSP_12OCT,ESP_OFTALMOLOGIA,quirurgica,Oftalmología,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,
+HOSP_12OCT,ESP_ORL,quirurgica,Otorrinolaringología,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,
+HOSP_12OCT,ESP_TRAUMATOLOGIA,quirurgica,Traumatología y Cirugía Ortopédica,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,
+HOSP_12OCT,ESP_UROLOGIA,quirurgica,Urología,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,

@@ -1,0 +1,3 @@
+requests>=2.31
+beautifulsoup4>=4.12
+pyproj>=3.6   # opcional: convierte las coordenadas UTM del registro a lat/lon

@@ -1,0 +1,20 @@
+id,nombre
+ESP_ALERGOLOGIA,Alergología
+ESP_APARATO_DIGESTIVO,Aparato Digestivo
+ESP_CARDIOLOGIA,Cardiología
+ESP_ENDOCRINOLOGIA,Endocrinología y Nutrición
+ESP_MEDICINA_INTERNA,Medicina Interna
+ESP_NEFROLOGIA,Nefrología
+ESP_NEUMOLOGIA,Neumología
+ESP_NEUROLOGIA,Neurología
+ESP_REUMATOLOGIA,Reumatología
+ESP_DERMATOLOGIA,Dermatología Médico-Quirúrgica y Venereología
+ESP_CIRUGIA_GENERAL,Cirugía General y del Aparato Digestivo
+ESP_TRAUMATOLOGIA,Cirugía Ortopédica y Traumatología
+ESP_UROLOGIA,Urología
+ESP_OFTALMOLOGIA,Oftalmología
+ESP_ORL,Otorrinolaringología
+ESP_NEUROCIRUGIA,Neurocirugía
+ESP_ANGIOLOGIA,Angiología y Cirugía Vascular
+ESP_CIRUGIA_PLASTICA,Cirugía Plástica Estética y Reparadora
+ESP_GINECOLOGIA,Obstetricia y Ginecología

@@ -1,0 +1,108 @@
+[
+  {
+    "_id": "28005",
+    "nombre": "Alcalá de Henares"
+  },
+  {
+    "_id": "28045",
+    "nombre": "Colmenar Viejo"
+  },
+  {
+    "_id": "28065",
+    "nombre": "Getafe"
+  },
+  {
+    "_id": "28079",
+    "nombre": "Madrid",
+    "distritos": [
+      {
+        "cod": "01",
+        "nombre": "Centro"
+      },
+      {
+        "cod": "02",
+        "nombre": "Arganzuela"
+      },
+      {
+        "cod": "03",
+        "nombre": "Retiro"
+      },
+      {
+        "cod": "04",
+        "nombre": "Salamanca"
+      },
+      {
+        "cod": "05",
+        "nombre": "Chamartín"
+      },
+      {
+        "cod": "06",
+        "nombre": "Tetuán"
+      },
+      {
+        "cod": "07",
+        "nombre": "Chamberí"
+      },
+      {
+        "cod": "08",
+        "nombre": "Fuencarral-El Pardo"
+      },
+      {
+        "cod": "09",
+        "nombre": "Moncloa-Aravaca"
+      },
+      {
+        "cod": "10",
+        "nombre": "Latina"
+      },
+      {
+        "cod": "11",
+        "nombre": "Carabanchel"
+      },
+      {
+        "cod": "12",
+        "nombre": "Usera"
+      },
+      {
+        "cod": "13",
+        "nombre": "Puente de Vallecas"
+      },
+      {
+        "cod": "14",
+        "nombre": "Moratalaz"
+      },
+      {
+        "cod": "15",
+        "nombre": "Ciudad Lineal"
+      },
+      {
+        "cod": "16",
+        "nombre": "Hortaleza"
+      },
+      {
+        "cod": "17",
+        "nombre": "Villaverde"
+      },
+      {
+        "cod": "18",
+        "nombre": "Villa de Vallecas"
+      },
+      {
+        "cod": "19",
+        "nombre": "Vicálvaro"
+      },
+      {
+        "cod": "20",
+        "nombre": "San Blas-Canillejas"
+      },
+      {
+        "cod": "21",
+        "nombre": "Barajas"
+      }
+    ]
+  },
+  {
+    "_id": "28092",
+    "nombre": "Móstoles"
+  }
+]

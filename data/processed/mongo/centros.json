@@ -1,0 +1,682 @@
+[
+  {
+    "_id": "HOSP_12OCT",
+    "tipo": "HOSPITAL",
+    "nombre": "Hospital Universitario 12 de Octubre",
+    "regcess_id": null,
+    "slug": "hospital-universitario-12-octubre",
+    "web": "https://www.comunidad.madrid/hospital/12octubre/",
+    "ubicacion": {
+      "cod_ine": "28079",
+      "municipio": "Madrid",
+      "direccion": "Avda. de Córdoba s/n",
+      "cp": "28041",
+      "distrito": {
+        "cod": "12",
+        "nombre": "Usera"
+      }
+    },
+    "oferta": [
+      {
+        "esp_id": "ESP_ALERGOLOGIA",
+        "especialidad": "Alergología",
+        "area": "medica",
+        "nombre_publicado": "Alergología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_APARATO_DIGESTIVO",
+        "especialidad": "Aparato Digestivo",
+        "area": "medica",
+        "nombre_publicado": "Aparato Digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_CARDIOLOGIA",
+        "especialidad": "Cardiología",
+        "area": "medica",
+        "nombre_publicado": "Cardiología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_ENDOCRINOLOGIA",
+        "especialidad": "Endocrinología y Nutrición",
+        "area": "medica",
+        "nombre_publicado": "Endocrinología y Nutrición",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_MEDICINA_INTERNA",
+        "especialidad": "Medicina Interna",
+        "area": "medica",
+        "nombre_publicado": "Medicina Interna",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_NEFROLOGIA",
+        "especialidad": "Nefrología",
+        "area": "medica",
+        "nombre_publicado": "Nefrología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_NEUMOLOGIA",
+        "especialidad": "Neumología",
+        "area": "medica",
+        "nombre_publicado": "Neumología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_REUMATOLOGIA",
+        "especialidad": "Reumatología",
+        "area": "medica",
+        "nombre_publicado": "Reumatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_ANGIOLOGIA",
+        "especialidad": "Angiología y Cirugía Vascular",
+        "area": "quirurgica",
+        "nombre_publicado": "ANGIOLOGIA Y CIRUGIA VASCULAR",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_CIRUGIA_GENERAL",
+        "especialidad": "Cirugía General y del Aparato Digestivo",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía General y Aparato Digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_CIRUGIA_PLASTICA",
+        "especialidad": "Cirugía Plástica Estética y Reparadora",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía Plástica y Reparadora",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_DERMATOLOGIA",
+        "especialidad": "Dermatología Médico-Quirúrgica y Venereología",
+        "area": "quirurgica",
+        "nombre_publicado": "Dermatología Médico-Quirúrgica",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_NEUROCIRUGIA",
+        "especialidad": "Neurocirugía",
+        "area": "quirurgica",
+        "nombre_publicado": "Neurocirugía",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_OFTALMOLOGIA",
+        "especialidad": "Oftalmología",
+        "area": "quirurgica",
+        "nombre_publicado": "Oftalmología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_ORL",
+        "especialidad": "Otorrinolaringología",
+        "area": "quirurgica",
+        "nombre_publicado": "Otorrinolaringología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_TRAUMATOLOGIA",
+        "especialidad": "Cirugía Ortopédica y Traumatología",
+        "area": "quirurgica",
+        "nombre_publicado": "Traumatología y Cirugía Ortopédica",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-14"
+      },
+      {
+        "esp_id": "ESP_UROLOGIA",
+        "especialidad": "Urología",
+        "area": "quirurgica",
+        "nombre_publicado": "Urología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-14"
+      }
+    ],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/hospital-universitario-12-octubre",
+        "fecha": "2026-12-14"
+      }
+    ],
+    "estado_verificacion": "parcial"
+  },
+  {
+    "_id": "HOSP_CSC",
+    "tipo": "HOSPITAL",
+    "nombre": "Hospital Clínico San Carlos",
+    "regcess_id": "CH0053",
+    "slug": "hospital-clinico-san-carlos",
+    "web": "https://www.comunidad.madrid/hospital/clinicosancarlos/",
+    "ubicacion": {
+      "cod_ine": "28079",
+      "municipio": "Madrid",
+      "direccion": "C/ Profesor Martín Lagos s/n",
+      "cp": "28040",
+      "distrito": {
+        "cod": "09",
+        "nombre": "Moncloa-Aravaca"
+      }
+    },
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/hospital-clinico-san-carlos",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CH0053",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "parcial"
+  },
+  {
+    "_id": "HOSP_LAPAZ",
+    "tipo": "HOSPITAL",
+    "nombre": "Hospital Universitario La Paz",
+    "regcess_id": "CH0041",
+    "slug": "hospital-universitario-paz",
+    "web": "https://www.comunidad.madrid/hospital/lapaz/",
+    "ubicacion": {
+      "cod_ine": "28079",
+      "municipio": "Madrid",
+      "direccion": "Paseo de la Castellana 261",
+      "cp": "28046",
+      "distrito": {
+        "cod": "08",
+        "nombre": "Fuencarral-El Pardo"
+      }
+    },
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/hospital-universitario-paz",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CH0041",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "parcial"
+  },
+  {
+    "_id": "HOSP_MOSTOLES",
+    "tipo": "HOSPITAL",
+    "nombre": "Hospital Universitario de Móstoles",
+    "regcess_id": "CH0032",
+    "slug": "hospital-universitario-mostoles",
+    "web": "https://www.comunidad.madrid/hospital/mostoles/",
+    "ubicacion": {
+      "cod_ine": "28092",
+      "municipio": "Móstoles",
+      "direccion": "C/ Doctor Luis Montes s/n",
+      "cp": "28935"
+    },
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/hospital-universitario-mostoles",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CH0032",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "pendiente"
+  },
+  {
+    "_id": "HOSP_PASTURIAS",
+    "tipo": "HOSPITAL",
+    "nombre": "Hospital Universitario Príncipe de Asturias",
+    "regcess_id": "CH0044",
+    "slug": "hospital-universitario-principe-asturias",
+    "web": "https://www.comunidad.madrid/hospital/principeasturias/",
+    "ubicacion": {
+      "cod_ine": "28005",
+      "municipio": "Alcalá de Henares",
+      "direccion": "Ctra. de Meco s/n",
+      "cp": "28805"
+    },
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/hospital-universitario-principe-asturias",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CH0044",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "parcial"
+  },
+  {
+    "_id": "HOSP_GETAFE",
+    "tipo": "HOSPITAL",
+    "nombre": "Hospital Universitario de Getafe",
+    "regcess_id": "CH0075",
+    "slug": "hospital-universitario-getafe",
+    "web": "https://www.comunidad.madrid/hospital/getafe/",
+    "ubicacion": {
+      "cod_ine": "28065",
+      "municipio": "Getafe",
+      "direccion": "Ctra. Madrid-Toledo km 12,500",
+      "cp": "28905"
+    },
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/hospital-universitario-getafe",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CH0075",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "pendiente"
+  },
+  {
+    "_id": "CEP_CARABANCHEL_ALTO",
+    "tipo": "CEP",
+    "nombre": "Centro de Especialidades Periférico Carabanchel Alto",
+    "regcess_id": "CS19284",
+    "slug": "centro-especialidades-periferico-carabanchel-alto",
+    "ubicacion": {
+      "cod_ine": "28079",
+      "municipio": "Madrid",
+      "direccion": "C/ Aguacate 13",
+      "cp": "28044",
+      "distrito": {
+        "cod": "11",
+        "nombre": "Carabanchel"
+      }
+    },
+    "hospitales_vinculados": [
+      {
+        "hosp_id": "HOSP_12OCT",
+        "tipo": "centro_dependiente",
+        "fuente_url": "https://www.comunidad.madrid/centros/hospital-universitario-12-octubre",
+        "fecha_consulta": "2026-12-14"
+      }
+    ],
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/centro-especialidades-periferico-carabanchel-alto",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CS19284",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "pendiente"
+  },
+  {
+    "_id": "CEP_VILLAVERDE_CRUCE",
+    "tipo": "CEP",
+    "nombre": "Centro de Especialidades Periférico Villaverde Cruce",
+    "regcess_id": null,
+    "slug": "centro-especialidades-periferico-villaverde-cruce",
+    "ubicacion": {
+      "cod_ine": "28079",
+      "municipio": "Madrid",
+      "direccion": "C/ Alcarria 21",
+      "cp": "",
+      "distrito": {
+        "cod": "17",
+        "nombre": "Villaverde"
+      }
+    },
+    "hospitales_vinculados": [
+      {
+        "hosp_id": "HOSP_12OCT",
+        "tipo": "centro_dependiente",
+        "fuente_url": "https://www.comunidad.madrid/centros/hospital-universitario-12-octubre",
+        "fecha_consulta": "2026-12-14"
+      }
+    ],
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/centro-especialidades-periferico-villaverde-cruce",
+        "fecha": "2026-12-14"
+      }
+    ],
+    "estado_verificacion": "pendiente"
+  },
+  {
+    "_id": "CEP_ORCASITAS",
+    "tipo": "CEP",
+    "nombre": "Centro de Especialidades Periférico Orcasitas",
+    "regcess_id": "CS21295",
+    "slug": "centro-especialidades-periferico-orcasitas",
+    "ubicacion": {
+      "cod_ine": "28079",
+      "municipio": "Madrid",
+      "direccion": "C/ Cestona 3",
+      "cp": "28041",
+      "distrito": {
+        "cod": "12",
+        "nombre": "Usera"
+      }
+    },
+    "hospitales_vinculados": [
+      {
+        "hosp_id": "HOSP_12OCT",
+        "tipo": "centro_dependiente",
+        "fuente_url": "https://www.comunidad.madrid/centros/hospital-universitario-12-octubre",
+        "fecha_consulta": "2026-12-14"
+      }
+    ],
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/centro-especialidades-periferico-orcasitas",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CS21295",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "parcial"
+  },
+  {
+    "_id": "CEP_MODESTO_LAFUENTE",
+    "tipo": "CEP",
+    "nombre": "Centro de Especialidades Periférico Modesto Lafuente",
+    "regcess_id": "CS19409",
+    "slug": "centro-especialidades-periferico-modesto-lafuente",
+    "ubicacion": {
+      "cod_ine": "28079",
+      "municipio": "Madrid",
+      "direccion": "C/ Modesto Lafuente 21",
+      "cp": "28003",
+      "distrito": {
+        "cod": "07",
+        "nombre": "Chamberí"
+      }
+    },
+    "hospitales_vinculados": [
+      {
+        "hosp_id": "HOSP_CSC",
+        "tipo": "centro_dependiente",
+        "fuente_url": "https://www.comunidad.madrid/centros/hospital-clinico-san-carlos",
+        "fecha_consulta": "2026-12-14"
+      }
+    ],
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/centro-especialidades-periferico-modesto-lafuente",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CS19409",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "pendiente"
+  },
+  {
+    "_id": "CEP_AVDA_PORTUGAL",
+    "tipo": "CEP",
+    "nombre": "Centro de Especialidades Periférico Avenida de Portugal",
+    "regcess_id": "CS20232",
+    "slug": "centro-especialidades-periferico-avenida-portugal",
+    "ubicacion": {
+      "cod_ine": "28079",
+      "municipio": "Madrid",
+      "direccion": "Avda. de Portugal 155",
+      "cp": "28011",
+      "distrito": {
+        "cod": "10",
+        "nombre": "Latina"
+      }
+    },
+    "hospitales_vinculados": [
+      {
+        "hosp_id": "HOSP_CSC",
+        "tipo": "centro_dependiente",
+        "fuente_url": "https://www.comunidad.madrid/centros/hospital-clinico-san-carlos",
+        "fecha_consulta": "2026-12-14"
+      }
+    ],
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/centro-especialidades-periferico-avenida-portugal",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CS20232",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "parcial"
+  },
+  {
+    "_id": "CEP_JOSE_MARVA",
+    "tipo": "CEP",
+    "nombre": "Centro de Especialidades Periférico José Marvá",
+    "regcess_id": "CS8138",
+    "slug": "centro-especialidades-periferico-jose-marva",
+    "ubicacion": {
+      "cod_ine": "28079",
+      "municipio": "Madrid",
+      "direccion": "C/ Bravo Murillo 317",
+      "cp": "28039",
+      "distrito": {
+        "cod": "06",
+        "nombre": "Tetuán"
+      }
+    },
+    "hospitales_vinculados": [
+      {
+        "hosp_id": "HOSP_LAPAZ",
+        "tipo": "centro_dependiente",
+        "fuente_url": "https://www.comunidad.madrid/centros/hospital-universitario-paz",
+        "fecha_consulta": "2026-12-14"
+      }
+    ],
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/centro-especialidades-periferico-jose-marva",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CS8138",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "pendiente"
+  },
+  {
+    "_id": "CEP_PENA_GRANDE",
+    "tipo": "CEP",
+    "nombre": "Centro de Especialidades Periférico Peña Grande",
+    "regcess_id": "CS8141",
+    "slug": "centro-especialidades-periferico-pena-grande",
+    "ubicacion": {
+      "cod_ine": "28079",
+      "municipio": "Madrid",
+      "direccion": "C/ Isla de Cerdeña s/n",
+      "cp": "28035",
+      "distrito": {
+        "cod": "08",
+        "nombre": "Fuencarral-El Pardo"
+      }
+    },
+    "hospitales_vinculados": [
+      {
+        "hosp_id": "HOSP_LAPAZ",
+        "tipo": "centro_dependiente",
+        "fuente_url": "https://www.comunidad.madrid/centros/hospital-universitario-paz",
+        "fecha_consulta": "2026-12-14"
+      }
+    ],
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/centro-especialidades-periferico-pena-grande",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CS8141",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "parcial"
+  },
+  {
+    "_id": "CEP_COLMENAR_SUR",
+    "tipo": "CEP",
+    "nombre": "Centro de Especialidades Periférico Colmenar Viejo Sur",
+    "regcess_id": "CS8713",
+    "slug": "centro-especialidades-periferico-colmenar-viejo-sur",
+    "ubicacion": {
+      "cod_ine": "28045",
+      "municipio": "Colmenar Viejo",
+      "direccion": "C/ Doctor Cecilio de la Morena Arranz 2",
+      "cp": "28770"
+    },
+    "hospitales_vinculados": [
+      {
+        "hosp_id": "HOSP_LAPAZ",
+        "tipo": "centro_dependiente",
+        "fuente_url": "https://www.comunidad.madrid/centros/hospital-universitario-paz",
+        "fecha_consulta": "2026-12-14"
+      }
+    ],
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/centro-especialidades-periferico-colmenar-viejo-sur",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CS8713",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "parcial"
+  },
+  {
+    "_id": "CEP_CORONEL_PALMA",
+    "tipo": "CEP",
+    "nombre": "Centro de Especialidades Periférico Coronel de Palma",
+    "regcess_id": null,
+    "slug": "centro-especialidades-periferico-coronel-palma",
+    "ubicacion": {
+      "cod_ine": "28092",
+      "municipio": "Móstoles",
+      "direccion": "C/ Coronel de Palma s/n",
+      "cp": "28934"
+    },
+    "hospitales_vinculados": [
+      {
+        "hosp_id": "HOSP_MOSTOLES",
+        "tipo": "centro_dependiente",
+        "fuente_url": "https://www.comunidad.madrid/centros/hospital-universitario-mostoles",
+        "fecha_consulta": "2026-12-14"
+      }
+    ],
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/centro-especialidades-periferico-coronel-palma",
+        "fecha": "2026-12-14"
+      }
+    ],
+    "estado_verificacion": "pendiente"
+  },
+  {
+    "_id": "CIDT_FRANCISCO_DIAZ",
+    "tipo": "CEP",
+    "nombre": "Centro Integral de Diagnóstico y Tratamiento Francisco Díaz",
+    "regcess_id": "CS8914",
+    "slug": "centro-integral-diagnostico-tratamiento-francisco-diaz",
+    "ubicacion": {
+      "cod_ine": "28005",
+      "municipio": "Alcalá de Henares",
+      "direccion": "C/ Octavio Paz 11",
+      "cp": "28806"
+    },
+    "hospitales_vinculados": [
+      {
+        "hosp_id": "HOSP_PASTURIAS",
+        "tipo": "centro_dependiente",
+        "fuente_url": "https://www.comunidad.madrid/centros/hospital-universitario-principe-asturias",
+        "fecha_consulta": "2026-12-14"
+      }
+    ],
+    "oferta": [],
+    "fuentes": [
+      {
+        "tipo": "ficha_portal",
+        "url": "https://www.comunidad.madrid/centros/centro-integral-diagnostico-tratamiento-francisco-diaz",
+        "fecha": "2026-12-14"
+      },
+      {
+        "tipo": "registro_F01",
+        "regcess_id": "CS8914",
+        "version": null
+      }
+    ],
+    "estado_verificacion": "parcial"
+  }
+]

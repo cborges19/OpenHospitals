@@ -1,0 +1,7 @@
+hosp_id,nombre_oficial,regcess_id,slug_centros,codigo_web,cod_ine,cod_distrito,direccion,cp,fecha_consulta,verificado,notas
+HOSP_12OCT,Hospital Universitario 12 de Octubre,,hospital-universitario-12-octubre,12octubre,28079,12,Avda. de Córdoba s/n,28041,2026-12-14,parcial,No aparece en F01 (ni por dirección Avda. de Córdoba): documentar discrepancia; dirección tomada de F03
+HOSP_CSC,Hospital Clínico San Carlos,CH0053,hospital-clinico-san-carlos,clinicosancarlos,28079,09,C/ Profesor Martín Lagos s/n,28040,2026-12-14,parcial,Match F01 por dirección (Profesor Martín Lagos s/n)
+HOSP_LAPAZ,Hospital Universitario La Paz,CH0041,hospital-universitario-paz,lapaz,28079,08,Paseo de la Castellana 261,28046,2026-12-14,parcial,Match F01 por dirección
+HOSP_MOSTOLES,Hospital Universitario de Móstoles,CH0032,hospital-universitario-mostoles,mostoles,28092,,C/ Doctor Luis Montes s/n,28935,2026-12-14,pendiente,Comprobar dirección en F03; CH0105 (C/ Gladiolo) es otro hospital de Móstoles
+HOSP_PASTURIAS,Hospital Universitario Príncipe de Asturias,CH0044,hospital-universitario-principe-asturias,principeasturias,28005,,Ctra. de Meco s/n,28805,2026-12-14,parcial,"Su centro dependiente es un CIDT (Francisco Díaz), no un 'CEP': decidir si cuenta como centro de especialidades"
+HOSP_GETAFE,Hospital Universitario de Getafe,CH0075,hospital-universitario-getafe,getafe,28065,,"Ctra. Madrid-Toledo km 12,500",28905,2026-12-14,pendiente,Revisar ficha F03 y centros dependientes

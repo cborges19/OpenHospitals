@@ -1,0 +1,20 @@
+esp_id,nombre_normalizado,sinonimos,area_referencia,notas
+ESP_ALERGOLOGIA,Alergología,Alergología|Alergologia,medica,
+ESP_APARATO_DIGESTIVO,Aparato Digestivo,Aparato Digestivo|Digestivo|Gastroenterología,medica,
+ESP_CARDIOLOGIA,Cardiología,Cardiología|Cardiologia,medica,"Consultas como 'arritmias' son actividades, no especialidades"
+ESP_ENDOCRINOLOGIA,Endocrinología y Nutrición,Endocrinología y Nutrición|Endocrinología|Endocrinologia y Nutricion,medica,
+ESP_MEDICINA_INTERNA,Medicina Interna,Medicina Interna,medica,
+ESP_NEFROLOGIA,Nefrología,Nefrología,medica,
+ESP_NEUMOLOGIA,Neumología,Neumología,medica,
+ESP_NEUROLOGIA,Neurología,Neurología|Neurología-Neurofisiología,medica,"Si un hospital publica 'Neurología-Neurofisiología' como un único servicio, documentar la decisión"
+ESP_REUMATOLOGIA,Reumatología,Reumatología,medica,
+ESP_DERMATOLOGIA,Dermatología Médico-Quirúrgica y Venereología,Dermatología|Dermatología Médico-Quirúrgica|Dermatología médico-quirúrgica y venereología,variable,"Unos hospitales la publican en área médica y otros en quirúrgica: respetar cada hospital"
+ESP_CIRUGIA_GENERAL,Cirugía General y del Aparato Digestivo,Cirugía General y del Aparato Digestivo|Cirugía General y Aparato Digestivo|Cirugía General|Cirugía general y digestivo,quirurgica,
+ESP_TRAUMATOLOGIA,Cirugía Ortopédica y Traumatología,Cirugía Ortopédica y Traumatología|Traumatología y Cirugía Ortopédica|Traumatología,quirurgica,
+ESP_UROLOGIA,Urología,Urología,quirurgica,
+ESP_OFTALMOLOGIA,Oftalmología,Oftalmología,quirurgica,
+ESP_ORL,Otorrinolaringología,Otorrinolaringología|ORL,quirurgica,
+ESP_NEUROCIRUGIA,Neurocirugía,Neurocirugía,quirurgica,
+ESP_ANGIOLOGIA,Angiología y Cirugía Vascular,Angiología y Cirugía Vascular|Cirugía Vascular,quirurgica,
+ESP_CIRUGIA_PLASTICA,Cirugía Plástica Estética y Reparadora,Cirugía Plástica|Cirugía Plástica Estética y Reparadora|Cirugía plástica y reparadora,quirurgica,
+ESP_GINECOLOGIA,Obstetricia y Ginecología,Obstetricia y Ginecología|Ginecología|Ginecología y Obstetricia,variable,

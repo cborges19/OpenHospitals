@@ -1,0 +1,174 @@
+[
+  {
+    "_id": "ESP_ALERGOLOGIA",
+    "nombre": "Alergología",
+    "sinonimos": [
+      "Alergología",
+      "Alergologia"
+    ],
+    "area_referencia": "medica"
+  },
+  {
+    "_id": "ESP_APARATO_DIGESTIVO",
+    "nombre": "Aparato Digestivo",
+    "sinonimos": [
+      "Aparato Digestivo",
+      "Digestivo",
+      "Gastroenterología"
+    ],
+    "area_referencia": "medica"
+  },
+  {
+    "_id": "ESP_CARDIOLOGIA",
+    "nombre": "Cardiología",
+    "sinonimos": [
+      "Cardiología",
+      "Cardiologia"
+    ],
+    "area_referencia": "medica"
+  },
+  {
+    "_id": "ESP_ENDOCRINOLOGIA",
+    "nombre": "Endocrinología y Nutrición",
+    "sinonimos": [
+      "Endocrinología y Nutrición",
+      "Endocrinología",
+      "Endocrinologia y Nutricion"
+    ],
+    "area_referencia": "medica"
+  },
+  {
+    "_id": "ESP_MEDICINA_INTERNA",
+    "nombre": "Medicina Interna",
+    "sinonimos": [
+      "Medicina Interna"
+    ],
+    "area_referencia": "medica"
+  },
+  {
+    "_id": "ESP_NEFROLOGIA",
+    "nombre": "Nefrología",
+    "sinonimos": [
+      "Nefrología"
+    ],
+    "area_referencia": "medica"
+  },
+  {
+    "_id": "ESP_NEUMOLOGIA",
+    "nombre": "Neumología",
+    "sinonimos": [
+      "Neumología"
+    ],
+    "area_referencia": "medica"
+  },
+  {
+    "_id": "ESP_NEUROLOGIA",
+    "nombre": "Neurología",
+    "sinonimos": [
+      "Neurología",
+      "Neurología-Neurofisiología"
+    ],
+    "area_referencia": "medica"
+  },
+  {
+    "_id": "ESP_REUMATOLOGIA",
+    "nombre": "Reumatología",
+    "sinonimos": [
+      "Reumatología"
+    ],
+    "area_referencia": "medica"
+  },
+  {
+    "_id": "ESP_DERMATOLOGIA",
+    "nombre": "Dermatología Médico-Quirúrgica y Venereología",
+    "sinonimos": [
+      "Dermatología",
+      "Dermatología Médico-Quirúrgica",
+      "Dermatología médico-quirúrgica y venereología"
+    ],
+    "area_referencia": "variable"
+  },
+  {
+    "_id": "ESP_CIRUGIA_GENERAL",
+    "nombre": "Cirugía General y del Aparato Digestivo",
+    "sinonimos": [
+      "Cirugía General y del Aparato Digestivo",
+      "Cirugía General y Aparato Digestivo",
+      "Cirugía General",
+      "Cirugía general y digestivo"
+    ],
+    "area_referencia": "quirurgica"
+  },
+  {
+    "_id": "ESP_TRAUMATOLOGIA",
+    "nombre": "Cirugía Ortopédica y Traumatología",
+    "sinonimos": [
+      "Cirugía Ortopédica y Traumatología",
+      "Traumatología y Cirugía Ortopédica",
+      "Traumatología"
+    ],
+    "area_referencia": "quirurgica"
+  },
+  {
+    "_id": "ESP_UROLOGIA",
+    "nombre": "Urología",
+    "sinonimos": [
+      "Urología"
+    ],
+    "area_referencia": "quirurgica"
+  },
+  {
+    "_id": "ESP_OFTALMOLOGIA",
+    "nombre": "Oftalmología",
+    "sinonimos": [
+      "Oftalmología"
+    ],
+    "area_referencia": "quirurgica"
+  },
+  {
+    "_id": "ESP_ORL",
+    "nombre": "Otorrinolaringología",
+    "sinonimos": [
+      "Otorrinolaringología",
+      "ORL"
+    ],
+    "area_referencia": "quirurgica"
+  },
+  {
+    "_id": "ESP_NEUROCIRUGIA",
+    "nombre": "Neurocirugía",
+    "sinonimos": [
+      "Neurocirugía"
+    ],
+    "area_referencia": "quirurgica"
+  },
+  {
+    "_id": "ESP_ANGIOLOGIA",
+    "nombre": "Angiología y Cirugía Vascular",
+    "sinonimos": [
+      "Angiología y Cirugía Vascular",
+      "Cirugía Vascular"
+    ],
+    "area_referencia": "quirurgica"
+  },
+  {
+    "_id": "ESP_CIRUGIA_PLASTICA",
+    "nombre": "Cirugía Plástica Estética y Reparadora",
+    "sinonimos": [
+      "Cirugía Plástica",
+      "Cirugía Plástica Estética y Reparadora",
+      "Cirugía plástica y reparadora"
+    ],
+    "area_referencia": "quirurgica"
+  },
+  {
+    "_id": "ESP_GINECOLOGIA",
+    "nombre": "Obstetricia y Ginecología",
+    "sinonimos": [
+      "Obstetricia y Ginecología",
+      "Ginecología",
+      "Ginecología y Obstetricia"
+    ],
+    "area_referencia": "variable"
+  }
+]
