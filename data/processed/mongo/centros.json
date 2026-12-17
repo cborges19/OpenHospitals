@@ -180,7 +180,136 @@
         "nombre": "Moncloa-Aravaca"
       }
     },
-    "oferta": [],
+    "oferta": [
+      {
+        "esp_id": "ESP_APARATO_DIGESTIVO",
+        "especialidad": "Aparato Digestivo",
+        "area": "medica",
+        "nombre_publicado": "Aparato digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CARDIOLOGIA",
+        "especialidad": "Cardiología",
+        "area": "medica",
+        "nombre_publicado": "Cardiología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ENDOCRINOLOGIA",
+        "especialidad": "Endocrinología y Nutrición",
+        "area": "medica",
+        "nombre_publicado": "Endocrinología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_MEDICINA_INTERNA",
+        "especialidad": "Medicina Interna",
+        "area": "medica",
+        "nombre_publicado": "Medicina Interna",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEFROLOGIA",
+        "especialidad": "Nefrología",
+        "area": "medica",
+        "nombre_publicado": "Nefrología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEUMOLOGIA",
+        "especialidad": "Neumología",
+        "area": "medica",
+        "nombre_publicado": "Neumología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_REUMATOLOGIA",
+        "especialidad": "Reumatología",
+        "area": "medica",
+        "nombre_publicado": "Reumatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ANGIOLOGIA",
+        "especialidad": "Angiología y Cirugía Vascular",
+        "area": "quirurgica",
+        "nombre_publicado": "Angiología y Cirugía Vascular",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CIRUGIA_GENERAL",
+        "especialidad": "Cirugía General y del Aparato Digestivo",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía General y de Aparato Digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CIRUGIA_PLASTICA",
+        "especialidad": "Cirugía Plástica Estética y Reparadora",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía Plástica",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_DERMATOLOGIA",
+        "especialidad": "Dermatología Médico-Quirúrgica y Venereología",
+        "area": "quirurgica",
+        "nombre_publicado": "Dermatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEUROCIRUGIA",
+        "especialidad": "Neurocirugía",
+        "area": "quirurgica",
+        "nombre_publicado": "Neurocirugía",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_OFTALMOLOGIA",
+        "especialidad": "Oftalmología",
+        "area": "quirurgica",
+        "nombre_publicado": "Oftalmología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ORL",
+        "especialidad": "Otorrinolaringología",
+        "area": "quirurgica",
+        "nombre_publicado": "Otorrinolaringología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_TRAUMATOLOGIA",
+        "especialidad": "Cirugía Ortopédica y Traumatología",
+        "area": "quirurgica",
+        "nombre_publicado": "Traumatología y Cirugía Ortopédica",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_UROLOGIA",
+        "especialidad": "Urología",
+        "area": "quirurgica",
+        "nombre_publicado": "Urología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      }
+    ],
     "fuentes": [
       {
         "tipo": "ficha_portal",
@@ -212,7 +341,144 @@
         "nombre": "Fuencarral-El Pardo"
       }
     },
-    "oferta": [],
+    "oferta": [
+      {
+        "esp_id": "ESP_ALERGOLOGIA",
+        "especialidad": "Alergología",
+        "area": "medica",
+        "nombre_publicado": "Alergología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_APARATO_DIGESTIVO",
+        "especialidad": "Aparato Digestivo",
+        "area": "medica",
+        "nombre_publicado": "Aparato digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CARDIOLOGIA",
+        "especialidad": "Cardiología",
+        "area": "medica",
+        "nombre_publicado": "Cardiología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_DERMATOLOGIA",
+        "especialidad": "Dermatología Médico-Quirúrgica y Venereología",
+        "area": "medica",
+        "nombre_publicado": "Dermatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ENDOCRINOLOGIA",
+        "especialidad": "Endocrinología y Nutrición",
+        "area": "medica",
+        "nombre_publicado": "Endocrinología y Nutrición",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_MEDICINA_INTERNA",
+        "especialidad": "Medicina Interna",
+        "area": "medica",
+        "nombre_publicado": "Medicina interna",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEFROLOGIA",
+        "especialidad": "Nefrología",
+        "area": "medica",
+        "nombre_publicado": "Nefrología adultos",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEUMOLOGIA",
+        "especialidad": "Neumología",
+        "area": "medica",
+        "nombre_publicado": "Neumología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_REUMATOLOGIA",
+        "especialidad": "Reumatología",
+        "area": "medica",
+        "nombre_publicado": "Reumatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ANGIOLOGIA",
+        "especialidad": "Angiología y Cirugía Vascular",
+        "area": "quirurgica",
+        "nombre_publicado": "Angiología y Cirugía Vascular",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CIRUGIA_GENERAL",
+        "especialidad": "Cirugía General y del Aparato Digestivo",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía General y del Aparato Digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CIRUGIA_PLASTICA",
+        "especialidad": "Cirugía Plástica Estética y Reparadora",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía Plástica",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEUROCIRUGIA",
+        "especialidad": "Neurocirugía",
+        "area": "quirurgica",
+        "nombre_publicado": "Neurocirugía",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_OFTALMOLOGIA",
+        "especialidad": "Oftalmología",
+        "area": "quirurgica",
+        "nombre_publicado": "Oftalmología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ORL",
+        "especialidad": "Otorrinolaringología",
+        "area": "quirurgica",
+        "nombre_publicado": "Otorrinolaringología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_TRAUMATOLOGIA",
+        "especialidad": "Cirugía Ortopédica y Traumatología",
+        "area": "quirurgica",
+        "nombre_publicado": "Traumatología y Cirugía Ortopédica",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_UROLOGIA",
+        "especialidad": "Urología",
+        "area": "quirurgica",
+        "nombre_publicado": "Urología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia",
+        "fecha_consulta": "2026-12-17"
+      }
+    ],
     "fuentes": [
       {
         "tipo": "ficha_portal",
@@ -240,7 +506,104 @@
       "direccion": "C/ Doctor Luis Montes s/n",
       "cp": "28935"
     },
-    "oferta": [],
+    "oferta": [
+      {
+        "esp_id": "ESP_APARATO_DIGESTIVO",
+        "especialidad": "Aparato Digestivo",
+        "area": "medica",
+        "nombre_publicado": "Aparato digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CARDIOLOGIA",
+        "especialidad": "Cardiología",
+        "area": "medica",
+        "nombre_publicado": "Cardiología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ENDOCRINOLOGIA",
+        "especialidad": "Endocrinología y Nutrición",
+        "area": "medica",
+        "nombre_publicado": "Endocrinología y Nutrición",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_MEDICINA_INTERNA",
+        "especialidad": "Medicina Interna",
+        "area": "medica",
+        "nombre_publicado": "Medicina Interna",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEUMOLOGIA",
+        "especialidad": "Neumología",
+        "area": "medica",
+        "nombre_publicado": "Neumología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_REUMATOLOGIA",
+        "especialidad": "Reumatología",
+        "area": "medica",
+        "nombre_publicado": "Reumatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CIRUGIA_GENERAL",
+        "especialidad": "Cirugía General y del Aparato Digestivo",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía General y de Aparato Digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_TRAUMATOLOGIA",
+        "especialidad": "Cirugía Ortopédica y Traumatología",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía Ortopédica y Traumatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_DERMATOLOGIA",
+        "especialidad": "Dermatología Médico-Quirúrgica y Venereología",
+        "area": "quirurgica",
+        "nombre_publicado": "Dermatología Médico-Quirúrgica y Venereología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_OFTALMOLOGIA",
+        "especialidad": "Oftalmología",
+        "area": "quirurgica",
+        "nombre_publicado": "Oftalmología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ORL",
+        "especialidad": "Otorrinolaringología",
+        "area": "quirurgica",
+        "nombre_publicado": "Otorrinolaringología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_UROLOGIA",
+        "especialidad": "Urología",
+        "area": "quirurgica",
+        "nombre_publicado": "Urología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios",
+        "fecha_consulta": "2026-12-17"
+      }
+    ],
     "fuentes": [
       {
         "tipo": "ficha_portal",
@@ -268,7 +631,136 @@
       "direccion": "Ctra. de Meco s/n",
       "cp": "28805"
     },
-    "oferta": [],
+    "oferta": [
+      {
+        "esp_id": "ESP_ALERGOLOGIA",
+        "especialidad": "Alergología",
+        "area": "medica",
+        "nombre_publicado": "Alergología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_APARATO_DIGESTIVO",
+        "especialidad": "Aparato Digestivo",
+        "area": "medica",
+        "nombre_publicado": "Aparato Digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CARDIOLOGIA",
+        "especialidad": "Cardiología",
+        "area": "medica",
+        "nombre_publicado": "Cardiología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_DERMATOLOGIA",
+        "especialidad": "Dermatología Médico-Quirúrgica y Venereología",
+        "area": "medica",
+        "nombre_publicado": "Dermatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ENDOCRINOLOGIA",
+        "especialidad": "Endocrinología y Nutrición",
+        "area": "medica",
+        "nombre_publicado": "Endocrinología y Nutrición",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_MEDICINA_INTERNA",
+        "especialidad": "Medicina Interna",
+        "area": "medica",
+        "nombre_publicado": "Medicina Interna",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEFROLOGIA",
+        "especialidad": "Nefrología",
+        "area": "medica",
+        "nombre_publicado": "Nefrología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEUMOLOGIA",
+        "especialidad": "Neumología",
+        "area": "medica",
+        "nombre_publicado": "Neumología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_REUMATOLOGIA",
+        "especialidad": "Reumatología",
+        "area": "medica",
+        "nombre_publicado": "Reumatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CIRUGIA_GENERAL",
+        "especialidad": "Cirugía General y del Aparato Digestivo",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía General y del Aparato Digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CIRUGIA_PLASTICA",
+        "especialidad": "Cirugía Plástica Estética y Reparadora",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía Plástica",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ANGIOLOGIA",
+        "especialidad": "Angiología y Cirugía Vascular",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía Vascular",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_OFTALMOLOGIA",
+        "especialidad": "Oftalmología",
+        "area": "quirurgica",
+        "nombre_publicado": "Oftalmología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ORL",
+        "especialidad": "Otorrinolaringología",
+        "area": "quirurgica",
+        "nombre_publicado": "Otorrinolaringología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_TRAUMATOLOGIA",
+        "especialidad": "Cirugía Ortopédica y Traumatología",
+        "area": "quirurgica",
+        "nombre_publicado": "Traumatología y Cirugía Ortopédica",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_UROLOGIA",
+        "especialidad": "Urología",
+        "area": "quirurgica",
+        "nombre_publicado": "Urología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      }
+    ],
     "fuentes": [
       {
         "tipo": "ficha_portal",
@@ -296,7 +788,136 @@
       "direccion": "Ctra. Madrid-Toledo km 12,500",
       "cp": "28905"
     },
-    "oferta": [],
+    "oferta": [
+      {
+        "esp_id": "ESP_ALERGOLOGIA",
+        "especialidad": "Alergología",
+        "area": "medica",
+        "nombre_publicado": "Alergología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_APARATO_DIGESTIVO",
+        "especialidad": "Aparato Digestivo",
+        "area": "medica",
+        "nombre_publicado": "Aparato Digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CARDIOLOGIA",
+        "especialidad": "Cardiología",
+        "area": "medica",
+        "nombre_publicado": "Cardiología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_DERMATOLOGIA",
+        "especialidad": "Dermatología Médico-Quirúrgica y Venereología",
+        "area": "medica",
+        "nombre_publicado": "Dermatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ENDOCRINOLOGIA",
+        "especialidad": "Endocrinología y Nutrición",
+        "area": "medica",
+        "nombre_publicado": "Endocrinología y Nutrición",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_MEDICINA_INTERNA",
+        "especialidad": "Medicina Interna",
+        "area": "medica",
+        "nombre_publicado": "Medicina Interna",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEFROLOGIA",
+        "especialidad": "Nefrología",
+        "area": "medica",
+        "nombre_publicado": "Nefrología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEUMOLOGIA",
+        "especialidad": "Neumología",
+        "area": "medica",
+        "nombre_publicado": "Neumología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_REUMATOLOGIA",
+        "especialidad": "Reumatología",
+        "area": "medica",
+        "nombre_publicado": "Reumatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CIRUGIA_GENERAL",
+        "especialidad": "Cirugía General y del Aparato Digestivo",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía General y de Aparato Digestivo",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_TRAUMATOLOGIA",
+        "especialidad": "Cirugía Ortopédica y Traumatología",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía Ortopédica y Traumatología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_CIRUGIA_PLASTICA",
+        "especialidad": "Cirugía Plástica Estética y Reparadora",
+        "area": "quirurgica",
+        "nombre_publicado": "Cirugía Plástica",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_NEUROCIRUGIA",
+        "especialidad": "Neurocirugía",
+        "area": "quirurgica",
+        "nombre_publicado": "Neurocirugía",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_OFTALMOLOGIA",
+        "especialidad": "Oftalmología",
+        "area": "quirurgica",
+        "nombre_publicado": "Oftalmología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_ORL",
+        "especialidad": "Otorrinolaringología",
+        "area": "quirurgica",
+        "nombre_publicado": "Otorrinolaringología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      },
+      {
+        "esp_id": "ESP_UROLOGIA",
+        "especialidad": "Urología",
+        "area": "quirurgica",
+        "nombre_publicado": "Urología",
+        "fuente_url": "https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos",
+        "fecha_consulta": "2026-12-17"
+      }
+    ],
     "fuentes": [
       {
         "tipo": "ficha_portal",

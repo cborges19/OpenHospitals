@@ -16,3 +16,80 @@ HOSP_12OCT,ESP_OFTALMOLOGIA,quirurgica,Oftalmología,https://www.comunidad.madri
 HOSP_12OCT,ESP_ORL,quirurgica,Otorrinolaringología,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,
 HOSP_12OCT,ESP_TRAUMATOLOGIA,quirurgica,Traumatología y Cirugía Ortopédica,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,
 HOSP_12OCT,ESP_UROLOGIA,quirurgica,Urología,https://www.comunidad.madrid/hospital/12octubre/profesionales/servicios-quirurgicos,2026-12-14,
+HOSP_PASTURIAS,ESP_ALERGOLOGIA,medica,Alergología,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos,2026-12-17
+HOSP_PASTURIAS,ESP_APARATO_DIGESTIVO,medica,Aparato Digestivo,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos,2026-12-17
+HOSP_PASTURIAS,ESP_CARDIOLOGIA,medica,Cardiología,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos,2026-12-17
+HOSP_PASTURIAS,ESP_DERMATOLOGIA,medica,Dermatología,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos,2026-12-17,En este hospital figura en el área médica
+HOSP_PASTURIAS,ESP_ENDOCRINOLOGIA,medica,Endocrinología y Nutrición,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos,2026-12-17
+HOSP_PASTURIAS,ESP_MEDICINA_INTERNA,medica,Medicina Interna,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos,2026-12-17
+HOSP_PASTURIAS,ESP_NEFROLOGIA,medica,Nefrología,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos,2026-12-17
+HOSP_PASTURIAS,ESP_NEUMOLOGIA,medica,Neumología,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos,2026-12-17
+HOSP_PASTURIAS,ESP_REUMATOLOGIA,medica,Reumatología,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-medicos,2026-12-17
+HOSP_PASTURIAS,ESP_CIRUGIA_GENERAL,quirurgica,Cirugía General y del Aparato Digestivo,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_PASTURIAS,ESP_CIRUGIA_PLASTICA,quirurgica,Cirugía Plástica,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_PASTURIAS,ESP_ANGIOLOGIA,quirurgica,Cirugía Vascular,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_PASTURIAS,ESP_OFTALMOLOGIA,quirurgica,Oftalmología,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_PASTURIAS,ESP_ORL,quirurgica,Otorrinolaringología,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_PASTURIAS,ESP_TRAUMATOLOGIA,quirurgica,Traumatología y Cirugía Ortopédica,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_PASTURIAS,ESP_UROLOGIA,quirurgica,Urología,https://www.comunidad.madrid/hospital/principeasturias/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_GETAFE,ESP_ALERGOLOGIA,medica,Alergología,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos,2026-12-17
+HOSP_GETAFE,ESP_APARATO_DIGESTIVO,medica,Aparato Digestivo,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos,2026-12-17
+HOSP_GETAFE,ESP_CARDIOLOGIA,medica,Cardiología,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos,2026-12-17
+HOSP_GETAFE,ESP_DERMATOLOGIA,medica,Dermatología,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos,2026-12-17,En este hospital figura en el área médica
+HOSP_GETAFE,ESP_ENDOCRINOLOGIA,medica,Endocrinología y Nutrición,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos,2026-12-17
+HOSP_GETAFE,ESP_MEDICINA_INTERNA,medica,Medicina Interna,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos,2026-12-17
+HOSP_GETAFE,ESP_NEFROLOGIA,medica,Nefrología,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos,2026-12-17
+HOSP_GETAFE,ESP_NEUMOLOGIA,medica,Neumología,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos,2026-12-17
+HOSP_GETAFE,ESP_REUMATOLOGIA,medica,Reumatología,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-medicos,2026-12-17
+HOSP_GETAFE,ESP_CIRUGIA_GENERAL,quirurgica,Cirugía General y de Aparato Digestivo,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_GETAFE,ESP_TRAUMATOLOGIA,quirurgica,Cirugía Ortopédica y Traumatología,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_GETAFE,ESP_CIRUGIA_PLASTICA,quirurgica,Cirugía Plástica,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_GETAFE,ESP_NEUROCIRUGIA,quirurgica,Neurocirugía,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_GETAFE,ESP_OFTALMOLOGIA,quirurgica,Oftalmología,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_GETAFE,ESP_ORL,quirurgica,Otorrinolaringología,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_GETAFE,ESP_UROLOGIA,quirurgica,Urología,https://www.comunidad.madrid/hospital/getafe/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_MOSTOLES,ESP_APARATO_DIGESTIVO,medica,Aparato digestivo,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17
+HOSP_MOSTOLES,ESP_CARDIOLOGIA,medica,Cardiología,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17
+HOSP_MOSTOLES,ESP_ENDOCRINOLOGIA,medica,Endocrinología y Nutrición,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17
+HOSP_MOSTOLES,ESP_MEDICINA_INTERNA,medica,Medicina Interna,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17
+HOSP_MOSTOLES,ESP_NEUMOLOGIA,medica,Neumología,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17
+HOSP_MOSTOLES,ESP_REUMATOLOGIA,medica,Reumatología,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17
+HOSP_MOSTOLES,ESP_CIRUGIA_GENERAL,quirurgica,Cirugía General y de Aparato Digestivo,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17
+HOSP_MOSTOLES,ESP_TRAUMATOLOGIA,quirurgica,Cirugía Ortopédica y Traumatología,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17
+HOSP_MOSTOLES,ESP_DERMATOLOGIA,quirurgica,Dermatología Médico-Quirúrgica y Venereología,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17,En este hospital figura en el área quirúrgica
+HOSP_MOSTOLES,ESP_OFTALMOLOGIA,quirurgica,Oftalmología,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17
+HOSP_MOSTOLES,ESP_ORL,quirurgica,Otorrinolaringología,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17
+HOSP_MOSTOLES,ESP_UROLOGIA,quirurgica,Urología,https://www.comunidad.madrid/hospital/mostoles/profesionales/cartera-servicios,2026-12-17
+HOSP_LAPAZ,ESP_ALERGOLOGIA,medica,Alergología,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_APARATO_DIGESTIVO,medica,Aparato digestivo,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_CARDIOLOGIA,medica,Cardiología,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_DERMATOLOGIA,medica,Dermatología,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web no separa área médica/quirúrgica; asignada a médica por criterio general
+HOSP_LAPAZ,ESP_ENDOCRINOLOGIA,medica,Endocrinología y Nutrición,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_MEDICINA_INTERNA,medica,Medicina interna,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_NEFROLOGIA,medica,Nefrología adultos,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_NEUMOLOGIA,medica,Neumología,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_REUMATOLOGIA,medica,Reumatología,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_ANGIOLOGIA,quirurgica,Angiología y Cirugía Vascular,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_CIRUGIA_GENERAL,quirurgica,Cirugía General y del Aparato Digestivo,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_CIRUGIA_PLASTICA,quirurgica,Cirugía Plástica,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_NEUROCIRUGIA,quirurgica,Neurocirugía,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_OFTALMOLOGIA,quirurgica,Oftalmología,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_ORL,quirurgica,Otorrinolaringología,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_TRAUMATOLOGIA,quirurgica,Traumatología y Cirugía Ortopédica,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_LAPAZ,ESP_UROLOGIA,quirurgica,Urología,https://www.comunidad.madrid/hospital/lapaz/profesionales/hospital-general-traumatologia,2026-12-17,La web agrupa todos los servicios sin separar área médica/quirúrgica
+HOSP_CSC,ESP_APARATO_DIGESTIVO,medica,Aparato digestivo,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos,2026-12-17
+HOSP_CSC,ESP_CARDIOLOGIA,medica,Cardiología,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos,2026-12-17
+HOSP_CSC,ESP_ENDOCRINOLOGIA,medica,Endocrinología,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos,2026-12-17
+HOSP_CSC,ESP_MEDICINA_INTERNA,medica,Medicina Interna,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos,2026-12-17
+HOSP_CSC,ESP_NEFROLOGIA,medica,Nefrología,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos,2026-12-17
+HOSP_CSC,ESP_NEUMOLOGIA,medica,Neumología,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos,2026-12-17
+HOSP_CSC,ESP_REUMATOLOGIA,medica,Reumatología,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-medicos,2026-12-17
+HOSP_CSC,ESP_ANGIOLOGIA,quirurgica,Angiología y Cirugía Vascular,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_CSC,ESP_CIRUGIA_GENERAL,quirurgica,Cirugía General y de Aparato Digestivo,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_CSC,ESP_CIRUGIA_PLASTICA,quirurgica,Cirugía Plástica,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_CSC,ESP_DERMATOLOGIA,quirurgica,Dermatología,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos,2026-12-17,En este hospital figura en el área quirúrgica
+HOSP_CSC,ESP_NEUROCIRUGIA,quirurgica,Neurocirugía,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_CSC,ESP_OFTALMOLOGIA,quirurgica,Oftalmología,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_CSC,ESP_ORL,quirurgica,Otorrinolaringología,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_CSC,ESP_TRAUMATOLOGIA,quirurgica,Traumatología y Cirugía Ortopédica,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos,2026-12-17
+HOSP_CSC,ESP_UROLOGIA,quirurgica,Urología,https://www.comunidad.madrid/hospital/clinicosancarlos/profesionales/servicios-quirurgicos,2026-12-17
