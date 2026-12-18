@@ -1,4 +1,4 @@
-// Carga de nodos y relaciones (ejecutar despues de 01_restricciones.cypher)
+  // Carga de nodos y relaciones (ejecutar despues de 01_restricciones.cypher)
 
 // Municipios
 :param rows => [
