@@ -3,15 +3,6 @@ apuntesMongo.pdf
 apuntesNeo.pdf
 
 
-# Descargas pesadas: se regeneran con scripts/01_descargar.py (se conservan los _meta.json)
-data/raw/**/*.csv
-data/raw/**/*.json
-!data/raw/**/*._meta.json
-data/raw/**/*.xlsx
-data/raw/**/*.zip
-data/raw/**/*.html
-data/interim/*
-!data/interim/.gitkeep
 __pycache__/
 .venv/
 *.pyc

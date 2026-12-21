@@ -49,7 +49,8 @@
     "_id": "ESP_NEFROLOGIA",
     "nombre": "Nefrología",
     "sinonimos": [
-      "Nefrología"
+      "Nefrología",
+      "Nefrología adultos"
     ],
     "area_referencia": "medica"
   },
@@ -93,6 +94,7 @@
     "nombre": "Cirugía General y del Aparato Digestivo",
     "sinonimos": [
       "Cirugía General y del Aparato Digestivo",
+      "Cirugía General y de Aparato Digestivo",
       "Cirugía General y Aparato Digestivo",
       "Cirugía General",
       "Cirugía general y digestivo"

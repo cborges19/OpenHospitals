@@ -1,3 +1,4 @@
-requests>=2.31
-beautifulsoup4>=4.12
-pyproj>=3.6   # opcional: convierte las coordenadas UTM del registro a lat/lon
+# Solo para conectarse con credenciales (src/cargar_bd.py y la Parte C).
+# src/construir_carga.py no necesita nada: solo Python 3.
+pymongo>=4.6
+neo4j>=5.20
