@@ -1,133 +1,149 @@
-# OpenHospitals: datos de la práctica MongoDB + Neo4j (hospitales SERMAS)
+# OpenHospitals: SERMAS hospital data for MongoDB + Neo4j (Madrid, Spain)
 
-## Cómo funciona, en una línea
-**`data/*.csv` (a mano, desde las fuentes) → `src/construir_carga.py` → `carga/` (lo que se importa en MongoDB y Neo4j).**
+> **Data origin: Spain.** All data describes public hospitals and specialty centres of the **Madrid regional health service (SERMAS, Comunidad de Madrid, Spain)** and comes from **Spanish public institutions** (Comunidad de Madrid, Ayuntamiento de Madrid and INE). Because the sources are in Spanish, the data keeps its original Spanish names: hospitals, specialties, municipalities, CSV columns, MongoDB fields and Neo4j labels (`centros`, `oferta`, `OFRECE`…). Code and documentation are in English. Full details and a glossary of Spanish terms: [`data/sources/sources.md`](data/sources/sources.md).
 
-No hay descargas ni scraping automáticos. Los datos se copiaron a mano de las fuentes oficiales, y cada fila lleva su enlace (`fuente_url`) y la fecha en que se consultó (`fecha_consulta`). De qué enlace sale cada dato y qué se decidió a mano: [`data/sources/PROCEDENCIA.md`](data/sources/PROCEDENCIA.md).
+## How it works, in one line
+**`data/*.csv` (by hand, from the sources) → `src/prepare_data.py` → `import_files/` (what is imported into MongoDB and Neo4j).**
 
-## Estructura
+There are no automatic downloads or scraping. The data was copied by hand from the official Spanish sources, and every row has its link (`fuente_url`) and the date it was checked (`fecha_consulta`). Which link each value comes from and what was decided by hand: [`data/sources/sources.md`](data/sources/sources.md).
+
+## Structure
 ```
-data/                           ENTRADA: se edita a mano
-  hospitales.csv                  6 hospitales
-  centros_especialidades.csv      10 centros de especialidades (CEP)
-  vinculaciones.csv               qué CEP depende de qué hospital
-  especialidades.csv              catálogo de especialidades normalizadas (+ sinónimos)
-  oferta_hospital.csv             especialidad y área (médica/quirúrgica) de cada hospital
-  oferta_cep.csv                  especialidades de cada CEP
-  municipios.csv                  5 municipios (código INE)
-  distritos_madrid.csv            21 distritos de Madrid
+data/                           INPUT: edited by hand (Spanish data)
+  hospitales.csv                  6 hospitals
+  centros_especialidades.csv      10 specialty centres (CEP)
+  vinculaciones.csv               which CEP depends on which hospital
+  especialidades.csv              catalogue of normalised specialties (+ synonyms)
+  oferta_hospital.csv             specialty and area (medical/surgical) of each hospital
+  oferta_cep.csv                  specialties of each CEP
+  municipios.csv                  5 municipalities (INE code)
+  distritos_madrid.csv            21 districts of Madrid
   sources/
-    fuentes.csv                   lista de fuentes oficiales (F01…F11) con su enlace
-    PROCEDENCIA.md                de dónde sale cada dato, discrepancias y requisitos de la rúbrica
+    fuentes.csv                   list of official Spanish sources (F01…F09) with their links
+    sources.md                    data provenance and discrepancies between sources
 src/
-  construir_carga.py            comprueba data/ y genera carga/ (solo Python 3, sin librerías)
-  conexion.py                   conexión a MongoDB y Neo4j con las credenciales de .env
-  cargar_bd.py                  carga opcional de carga/ con credenciales (opción 2)
-.env.example                    plantilla de credenciales: se copia como .env (no se sube)
-requirements.txt                pymongo y neo4j (solo para la opción 2 y la Parte C)
-carga/                          SALIDA: se importa en las bases de datos
-  informe_validacion.md           mínimos de la rúbrica (generado)
+  prepare_data.py               checks data/ and generates import_files/ (plain Python 3, no libraries)
+  connection.py                 MongoDB and Neo4j connection using the credentials in .env
+  load_db.py                    optional load of import_files/ using credentials (option 2)
+.env.example                    credentials template: copy it to .env (never committed)
+requirements.txt                pymongo and neo4j (only for option 2 and the combined queries)
+import_files/                   OUTPUT: imported into the databases
   mongo/
-    centros.json, municipios.json, especialidades.json   (generados)
-    cargar.sh                     importa los 3 JSON con mongoimport en Docker
+    centros.json, municipios.json, especialidades.json   (generated)
   neo4j/
-    01_restricciones.cypher       restricciones de unicidad (fijo)
-    02_carga.cypher               nodos y relaciones con UNWIND + MERGE (generado)
-    03_recuentos.cypher           recuentos e integridad (fijo)
+    01_restricciones.cypher       uniqueness constraints (fixed)
+    parametros.cypher             the data as Cypher parameters (generated)
+    02_carga.cypher               nodes and relationships with UNWIND + MERGE (written by hand)
+    03_recuentos.cypher           counts, integrity checks and summary (fixed)
+queries/                        queries on the loaded data (written by hand)
+  mongo/
+    01_crud.js                    inserts, updates and deletes on working copies
+    02_queries.js                 read queries
+    03_aggregations.js            aggregation pipelines
+    04_indexes.js                 indexes with explain() before and after
+  neo4j/
+    01_structural.cypher          centres, municipalities, districts and links
+    02_areas.cypher               medical and surgical areas
+    03_connections.cypher         paths between centres
 ```
-**Regla:** los ficheros marcados como *generados* no se editan a mano. Se cambia el CSV de `data/` y se vuelve a ejecutar el script.
+**Rule:** files marked as *generated* are never edited by hand. Change the CSV in `data/` and run the script again.
 
-## Requisitos
-- **Python 3**. Para generar `carga/` no hace falta instalar nada más.
-- **MongoDB**: Atlas + Compass, o Docker en local.
-- **Neo4j**: Aura (plan gratuito) o Neo4j Desktop/Browser.
+## Requirements
+- **Python 3**. Nothing else is needed to generate `import_files/`.
+- **MongoDB**: Atlas + Compass.
+- **Neo4j**: Aura (free tier) or Neo4j Desktop/Browser.
 
-### Entorno con credenciales (opcional para cargar, obligatorio para la Parte C)
-La Parte C consulta MongoDB y Neo4j desde Python, así que necesita conectarse a vuestras bases de datos. Se prepara una vez:
+### Environment with credentials (optional for loading, required for the combined queries)
+The combined queries use MongoDB and Neo4j from Python, so it needs to connect to your databases. Set it up once:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env               # y rellenar .env
+cp .env.example .env               # then fill in .env
 ```
-En `.env` van `MONGO_URI` (Atlas: *Connect → Drivers*), `NEO4J_URI`, `NEO4J_USER` y `NEO4J_PASSWORD` (del fichero de credenciales que da Aura al crear la instancia). **`.env` está en `.gitignore`: nunca subas credenciales a GitHub.** Si falta alguna variable, los scripts lo dicen y se paran.
+`.env` is filled in **only once** (after that, no command asks for credentials):
 
-## 1. Generar los ficheros de carga
+| Variable | Where it comes from |
+|---|---|
+| `MONGO_HOST` | Atlas → *Connect → Drivers*: the part after `@`, e.g. `cluster0.xxxxx.mongodb.net` |
+| `MONGO_USER`, `MONGO_PASSWORD` | Your Atlas `db_user` and `db_password` (*Database Access*). The password may contain `@`, `/` or `:`: the script encodes it |
+| `MONGO_DB` | Database name (default `OpenHospitals`) |
+| `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`, `NEO4J_DATABASE` | Credentials file Aura downloads when you create the instance. In new instances the user and the database are the instance id, not `neo4j` |
+
+Aura credentials are only needed for option 2 and the combined queries: if you load Neo4j by pasting the `.cypher` files into Aura, they are not used. **`.env` is in `.gitignore`: never push credentials to GitHub.** If a variable is missing, still holds a placeholder such as `<db_password>`, or the connection fails, the scripts say so and stop.
+
+## 1. Prepare the load files
 ```bash
-python3 src/construir_carga.py
+python3 src/prepare_data.py
 ```
-Comprueba que los IDs no se repiten, que las referencias entre CSV existen, que cada vínculo y cada oferta tienen fuente y que se cumplen los mínimos de la rúbrica. Si algo falla, lo dice y **no genera nada**. Si todo está bien, escribe `carga/`.
+It checks that IDs are not repeated, that references between CSVs exist, that no specialty is written twice or offer row repeated, that every hospital area is medical or surgical, and that every link and every offer has a source. It also prints a summary of counts (hospitals, linked centres, specialties by area, specialties in 3 or more hospitals, municipalities…). If anything fails, it says so and **generates nothing**. If everything is fine, it writes `import_files/`. It does **not** connect to any database: loading is step 2. Run it only after changing a CSV.
 
-Resultado esperado: **16 centros** (6 hospitales y 10 CEP), **5 municipios**, **19 especialidades**, **197 `OFRECE`** (94 de hospitales y 103 de CEP) y **0 errores**.
+Expected result: **16 centres** (6 hospitals and 10 CEPs), **5 municipalities**, **19 specialties**, **197 `OFRECE`** (94 from hospitals and 103 from CEPs) and **0 errors**.
 
-Para corregir o añadir un dato: editar el CSV de `data/` (con su `fuente_url`), volver a ejecutar el script y apuntar en `PROCEDENCIA.md` cualquier decisión tomada a mano.
+To fix or add data: edit the CSV in `data/` (with its `fuente_url`), run the script again, and record any decision made by hand in `sources.md`.
 
-## 2. Cargar los datos: dos opciones
-Las dos opciones dejan exactamente lo mismo en las bases de datos. Se puede repetir la carga sin crear duplicados.
+## 2. Load the data: two options
+Both options leave exactly the same data in the databases. The load can be repeated without creating duplicates.
 
-### Opción 1: a mano (sin credenciales en el repo)
+### Option 1: by hand (no credentials in the repo)
 
 #### MongoDB
-Elige una de estas formas (la carga del proyecto está validada en MongoDB Atlas):
+Choose one of these ways:
 
-* **Atlas desde MongoDB Compass (sin terminal):**
-  1. Conéctate a tu clúster en Compass (`mongodb+srv://...`). Si da error de conexión (`alert number 80`), añade tu IP actual en Atlas → **Security → Network Access** y comprueba que el clúster no esté pausado.
-  2. Crea la base de datos **`hospitales`** y las 3 colecciones: `municipios`, `especialidades` y `centros`.
-  3. En cada colección pulsa **Add Data → Import JSON or CSV file** e importa el archivo correspondiente de `carga/mongo/`:
-     - `municipios.json` → **5** documentos
-     - `especialidades.json` → **19** documentos
-     - `centros.json` → **16** documentos
+* **Atlas from MongoDB Compass (no terminal):**
+  1. Connect to your cluster in Compass (`mongodb+srv://...`). If you get a connection error (`alert number 80`), add your current IP in Atlas → **Security → Network Access** and check that the cluster is not paused.
+  2. Create the **`OpenHospitals`** database and the 3 collections: `municipios`, `especialidades` and `centros`.
+  3. In each collection click **Add Data → Import JSON or CSV file** and import the matching file from `import_files/mongo/`:
+     - `municipios.json` → **5** documents
+     - `especialidades.json` → **19** documents
+     - `centros.json` → **16** documents
 
-* **Atlas por terminal (`mongoimport`):**
-  ```bash
-  URI="mongodb+srv://<usuario>:<password>@<cluster>.mongodb.net"
-  for col in municipios especialidades centros; do
-    mongoimport --uri "$URI" --db hospitales --collection "$col" \
-      --file "carga/mongo/$col.json" --jsonArray --drop
-  done
-  ```
+* **Atlas from the terminal:** use *Option 2* (`python src/load_db.py --mongo`). It reads the credentials from `.env` and does not need `mongoimport` installed.
 
-* **Mongo en Docker en local:**
-  ```bash
-  docker start <nombre_contenedor>   # si estaba parado (ej. mongodb-local o mongo)
-  ./carga/mongo/cargar.sh <usuario> <password> hospitales <nombre_contenedor>
-  ```
-  *(Si el contenedor se llama `mongo` y la BD `hospitales`, basta con `./carga/mongo/cargar.sh <usuario> <password>`.)*
 
 #### Neo4j (Aura / Browser)
-1. En [Neo4j Aura](https://console.neo4j.io/), si tu instancia está en estado `PAUSED`, púlsale **Resume** en `...`.
-2. Abre **Studio → Query** y asegúrate de conectar la instancia arriba a la izquierda (`Connect to instance`).
-3. *(Solo si tu instancia tenía datos de prueba antiguos)* vacía el grafo primero:
+1. In [Neo4j Aura](https://console.neo4j.io/), if your instance is `PAUSED`, click **Resume** in the `...` menu.
+2. Open **Studio → Query** and make sure the instance is connected at the top left (`Connect to instance`).
+3. *(Only if your instance had old test data)* empty the graph first:
    ```cypher
    MATCH (n) DETACH DELETE n;
    ```
-4. Copia, pega y ejecuta (`Run`) los archivos de `carga/neo4j/` **en este orden**:
-   1. `01_restricciones.cypher` — crea restricciones de unicidad.
-   2. `02_carga.cypher` — carga nodos y relaciones con `UNWIND` + `MERGE`.
-   3. `03_recuentos.cypher` — valida los recuentos y la integridad del grafo.
+4. Copy, paste and run (`Run`) the files in `import_files/neo4j/` **in this order**:
+   1. `01_restricciones.cypher`: creates the uniqueness constraints.
+   2. `parametros.cypher`: loads the data from the CSVs as parameters (`$municipios`, `$hospitales`…).
+   3. `02_carga.cypher`: creates nodes and relationships from those parameters with `UNWIND` + `MERGE`.
+   4. `03_recuentos.cypher`: checks the counts and the integrity of the graph.
 
-**Nota del modelo:** cada hospital y cada CEP lleva doble etiqueta (`:Centro:Hospital` y `:Centro:CentroEspecialidades`) para poder consultar todos los centros juntos con `:Centro` o filtrados por tipo. No son nodos duplicados.
+**Model note:** every hospital and every CEP has two labels (`:Centro:Hospital` and `:Centro:CentroEspecialidades`), so all centres can be queried together with `:Centro` or filtered by type. They are not duplicate nodes.
 
-### Opción 2: con credenciales (un comando)
-Con el entorno preparado (`.venv` + `.env`, ver *Requisitos*):
+### Option 2: with credentials (one command)
+With the environment set up (`.venv` + `.env`, see *Requirements*):
 ```bash
-python src/cargar_bd.py            # MongoDB y Neo4j
-python src/cargar_bd.py --mongo    # solo MongoDB
-python src/cargar_bd.py --neo4j    # solo Neo4j
+python src/load_db.py            # MongoDB and Neo4j
+python src/load_db.py --mongo    # MongoDB only
+python src/load_db.py --neo4j    # Neo4j only
 ```
-Recrea las 3 colecciones de MongoDB con los JSON de `carga/mongo/` y, en Neo4j, crea las restricciones y ejecuta los mismos `UNWIND` + `MERGE` que `02_carga.cypher`. Al final muestra los recuentos, que deben ser los del apartado siguiente.
+It asks for no credentials and does not need `mongoimport`: everything is read from `.env`. It recreates the 3 MongoDB collections from the JSON files in `import_files/mongo/` and, in Neo4j, creates the constraints and runs `02_carga.cypher`, passing the same data that `parametros.cypher` holds. At the end it prints the counts, which must match the next section.
 
-## 3. Verificación de la carga
+## 3. Checking the load
 - **MongoDB**: 16 `centros`, 5 `municipios`, 19 `especialidades`.
 
-En Neo4j, al ejecutar `03_recuentos.cypher` (o al final de `cargar_bd.py`):
-- **Nodos**: 6 `Hospital`, 10 `CentroEspecialidades`, 5 `Municipio`, 21 `Distrito`, 19 `Especialidad`.
-- **Relaciones**: 10 `VINCULADO_A`, 16 `UBICADO_EN`, 10 `EN_DISTRITO`, 21 `PERTENECE_A` (distrito → Madrid) y 197 `OFRECE`: 94 de hospitales (con `area` médica/quirúrgica) y 103 de CEP (con `evidencia = registro_F01_oferta_autorizada`).
-- **Integridad**: 0 filas en las consultas de CEPs sin vínculo y centros de Madrid sin distrito.
+In Neo4j, when running `03_recuentos.cypher` (or at the end of `load_db.py`):
+- **Nodes**: 6 `Hospital`, 10 `CentroEspecialidades`, 5 `Municipio`, 21 `Distrito`, 19 `Especialidad`.
+- **Relationships**: 10 `VINCULADO_A`, 16 `UBICADO_EN`, 10 `EN_DISTRITO`, 21 `PERTENECE_A` (district → Madrid) and 197 `OFRECE`: 94 from hospitals (with medical/surgical `area`) and 103 from CEPs (with `evidencia = registro_F01_oferta_autorizada`).
+- **Integrity**: 0 rows in the queries for CEPs without a link and Madrid centres without a district.
+- **Summary**: 5 hospitals with a linked centre, 9 medical and 9 surgical specialties, 17 specialties in 3 or more hospitals, 6 hospitals with both areas, 5 municipalities.
 
-## Reglas
-- Oferta de hospital ≠ oferta de CEP: en `oferta_cep.csv` solo lo que consta para el propio centro (registro F01), nunca heredado del hospital.
-- Especialidad ≠ actividad (una consulta de arritmias es Cardiología).
-- Vinculación (`VINCULADO_A`) ≠ prestación (`OFRECE`).
-- CRUD de prueba sobre una copia (`centros_trabajo`) o IDs `TEST_*`.
-- Las discrepancias entre fuentes (apartado 5 de `PROCEDENCIA.md`) van a la memoria.
+## 4. Queries
+The files in `queries/` are run after loading the data. Each section has a comment saying what it must answer.
+- **MongoDB**: open the **mongosh** console in Compass (`>_` at the bottom), run `use OpenHospitals` (or your `MONGO_DB`), and paste the file or one section of it. No installation is needed.
+- **Neo4j**: paste the queries in Aura (**Studio → Query**) or Neo4j Browser.
+- `01_crud.js` works on copies (`centros_copia` and `especialidades_copia`), created at the start and dropped at the end, so the loaded data is never changed.
+- Indexes are lost when `load_db.py` reloads the collections: run `04_indexes.js` again after a reload.
+
+## Rules
+- Hospital offer ≠ CEP offer: `oferta_cep.csv` only contains what is recorded for the centre itself (F01 register), never inherited from the hospital.
+- Specialty ≠ activity (an arrhythmia clinic is Cardiology).
+- Administrative link (`VINCULADO_A`) ≠ service offered (`OFRECE`).
+- Test CRUD on a copy (`centros_copia`), never on the loaded collections.
+- Discrepancies between sources (section 4 of `sources.md`) go in the report.

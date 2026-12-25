@@ -1,6 +1,4 @@
-rubrica.pdf
-apuntesMongo.pdf
-apuntesNeo.pdf
+*.pdf
 
 
 __pycache__/
