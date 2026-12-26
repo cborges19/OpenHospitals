@@ -25,6 +25,7 @@ src/
   prepare_data.py               checks data/ and generates import_files/ (plain Python 3, no libraries)
   connection.py                 MongoDB and Neo4j connection using the credentials in .env
   load_db.py                    optional load of import_files/ using credentials (option 2)
+  combined_query.py             combined MongoDB + Neo4j query
 .env.example                    credentials template: copy it to .env (never committed)
 requirements.txt                pymongo and neo4j (only for option 2 and the combined queries)
 import_files/                   OUTPUT: imported into the databases
@@ -140,6 +141,20 @@ The files in `queries/` are run after loading the data. Each section has a comme
 - **Neo4j**: paste the queries in Aura (**Studio → Query**) or Neo4j Browser.
 - `01_crud.js` works on copies (`centros_copia` and `especialidades_copia`), created at the start and dropped at the end, so the loaded data is never changed.
 - Indexes are lost when `load_db.py` reloads the collections: run `04_indexes.js` again after a reload.
+
+## 5. Combined MongoDB + Neo4j query
+`src/combined_query.py` answers one question with both databases: which centres in the catalogue record a given specialty, in the medical or the surgical area, in a municipality or in a district of Madrid. MongoDB selects and describes the centres; their ids (the same in both databases) go to Neo4j, which shows how each centre is linked (`VINCULADO_A`, `UBICADO_EN`, `EN_DISTRITO`, `OFRECE`) and which other centres record the same offer outside the chosen place. It needs the `.env` credentials and `pip install -r requirements.txt`, and both databases loaded (step 2).
+
+```bash
+python src/combined_query.py --demo
+python src/combined_query.py --specialty ESP_CARDIOLOGIA --area medica --district Usera
+python src/combined_query.py --specialty ESP_CARDIOLOGIA --area medica --municipality Getafe
+```
+
+- `--demo` runs, in order, the three cases documented in the report, with no other arguments: Dermatology (`ESP_DERMATOLOGIA`), surgical area, Madrid (8 centres found, 3 more outside Madrid); Cardiology (`ESP_CARDIOLOGIA`), medical area, Usera district (2 centres, 11 more outside the district); and Cardiology, medical area, Villaverde district (0 centres, 13 more where it is recorded).
+- A single search takes `--specialty` (the normalised id from `data/especialidades.csv`, e.g. `ESP_CARDIOLOGIA`), `--area medica|quirurgica` and one place: `--municipality` (Madrid, Getafe, Móstoles, Alcalá de Henares or Colmenar Viejo) or `--district` (a district of Madrid, e.g. Usera), not both. If the specialty, municipality or district does not exist in the data, the script stops and says so instead of returning an empty list.
+- CEPs do not publish an area, so a CEP is included when the specialty is recorded at the centre itself and its area is shown as not published. The area is never inherited from its linked hospital, just as the offer is not. La Paz does not publish areas either: its medical/surgical split was assigned by the group.
+- No results in a place does not mean the service does not exist there: it may not be published, or could not be checked for that centre. The query is informative only, not a medical indication or a referral route.
 
 ## Rules
 - Hospital offer ≠ CEP offer: `oferta_cep.csv` only contains what is recorded for the centre itself (F01 register), never inherited from the hospital.
