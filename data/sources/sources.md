@@ -3,7 +3,7 @@
 > Every value in `data/` was taken from public sources of Spanish regional and national institutions: the regional government of Madrid (*Comunidad de Madrid*), Madrid City Council (*Ayuntamiento de Madrid*), and Spain's National Statistics Institute (*INE*). The sources are published **in Spanish**, so the data keeps its original Spanish wording: names of hospitals, centres, specialties, municipalities and districts, as well as CSV columns, MongoDB fields and Neo4j labels. Only the code and this documentation are in English.
 
 For each CSV file in `data/`, this document records **which link each piece of data comes from** and **what was decided by hand**.
-All data was copied by hand from the official sources: there are no automatic downloads or scraping. Every CSV row has its link (`fuente_url`) and the date it was checked (`fecha_consulta`).
+All data was copied by hand from the official sources: there are no automatic downloads or scraping. Links and offers have their source link (`fuente_url`) and the date it was checked (`fecha_consulta`) in every row. The sources of the other files are in sections 2 and 3.
 Last review of the sources: 21/12/2026.
 
 **Flow:** `data/*.csv` (by hand) → `python3 src/prepare_data.py` → `import_files/` (what is imported into MongoDB and Neo4j).
@@ -114,8 +114,11 @@ All CSV files in `data/` were made **by hand**: the source link was opened and t
 | Topic | What happens | What is in `data/` | To do |
 |---|---|---|---|
 | **La Paz: areas** | Its website lists its 32 services without separating medical and surgical | 9 medical and 8 surgical, by group criterion | **Justify it in the report**: elsewhere the area is the one each hospital publishes |
-| Modesto Lafuente: private record | Its F01 record (CS19409, 4 m from the centre) is listed as "Privado No Benéfico" (private, for-profit), although the CEP is public | Its 14 specialties in `oferta_cep.csv`, with a warning in `notas` | Check that the record belongs to the CEP. If not, remove those 14 rows |
+| Modesto Lafuente: private record | Its F01 record (CS19409, 4 m from the centre) is listed as "Privado No Benéfico" (private, for-profit), although the CEP is public | Its 14 specialties in `oferta_cep.csv` | Check that the record belongs to the CEP. If not, remove those 14 rows |
 | José Marvá: postcode | F04 says 28020. F01 (record CS8138, a *consultorio*, i.e. clinic) says 28039 | 28039 | Decide, and check that CS8138 really is the CEP |
+| José Marvá: two F01 records | F01 has two records at Bravo Murillo 317: CS8138 (*consultorio*) and CS15826 (*centro de salud*, primary care centre) | CS8138 | Check it together with the postcode |
+| Orcasitas: shared address | The primary care centre CS8545 has the same address | CS21295, the record listed as "Centro Polivalente" | — |
+| Móstoles: another hospital | F01 also has CH0105 (C/ Gladiolo), which is a different hospital in Móstoles | CH0105 is not used | — |
 | Príncipe de Asturias: address | F01: Ctra. de Meco s/n, 28805. F03: Ctra. Alcalá-Meco s/n, 28802 | The F01 one | Document it |
 | Avda. Portugal: district | F04 says Moncloa, but its location (Avda. de Portugal 155) falls in Latina according to the F09 district map | Latina | Document it |
 | Villaverde Cruce: postcode | The previous commit had 28041. F04 says 28021 | **Corrected to 28021** | — |
@@ -136,7 +139,7 @@ A CEP may only include specialties verified as offered **at the centre itself**:
 
 ## 5. Which column is loaded where
 
-Anything not in this table (for example the `notas` column) is documentation for the group and **is not loaded** into any database.
+Anything not in this table **is not loaded** into any database.
 
 | CSV and column | MongoDB | Neo4j |
 |---|---|---|
@@ -150,11 +153,10 @@ Anything not in this table (for example the `notas` column) is documentation for
 | `direccion`, `cp` | `centros.ubicacion.direccion`, `.cp` | — |
 | `fecha_consulta` | `centros.fuentes[].fecha` | — |
 | `verificado` | `centros.estado_verificacion` | — |
-| `notas` | — | — |
 | `vinculaciones`: all | `centros.hospitales_vinculados[]` (in the CEP) | `(:CentroEspecialidades)-[:VINCULADO_A {tipo, fuente, fecha}]->(:Hospital)` |
 | `especialidades`: `esp_id`, `nombre_normalizado` | `especialidades._id`, `.nombre` | `(:Especialidad {id, nombre})` |
 | `especialidades`: `sinonimos`, `area_referencia` | `especialidades.sinonimos`, `.area_referencia` | — |
-| `oferta_hospital`: all except `notas` | `centros.oferta[]` (with `area`) | `(:Hospital)-[:OFRECE {area, evidencia, fuente, fecha}]->(:Especialidad)` |
-| `oferta_cep`: all except `notas` | `centros.oferta[]` (with `tipo_evidencia`) | `(:CentroEspecialidades)-[:OFRECE {evidencia, fuente, fecha}]->(:Especialidad)` |
+| `oferta_hospital`: all | `centros.oferta[]` (with `area`) | `(:Hospital)-[:OFRECE {area, evidencia, fuente, fecha}]->(:Especialidad)` |
+| `oferta_cep`: all | `centros.oferta[]` (with `tipo_evidencia`) | `(:CentroEspecialidades)-[:OFRECE {evidencia, fuente, fecha}]->(:Especialidad)` |
 | `municipios` | `municipios._id`, `.nombre` | `(:Municipio {cod_ine, nombre})` |
 | `distritos_madrid` | `municipios.distritos[]` (inside Madrid) | `(:Distrito {id, cod, nombre})-[:PERTENECE_A]->(:Municipio)` |

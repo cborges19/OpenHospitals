@@ -1,15 +1,8 @@
-"""Optional load with credentials: push import_files/ to MongoDB and Neo4j without Compass or Aura.
+"""Load import_files/ into MongoDB and Neo4j. MongoDB is recreated; Neo4j is not emptied first.
 
     python src/load_db.py            # both databases
     python src/load_db.py --mongo    # MongoDB only
     python src/load_db.py --neo4j    # Neo4j only
-
-Does the same as the manual load described in the README:
-  - MongoDB: drops and recreates centros, municipios and especialidades from import_files/mongo/*.json.
-  - Neo4j: creates the constraints in 01_restricciones.cypher and runs the queries in
-    02_carga.cypher, passing the data from data/*.csv as parameters. Running it again does not create duplicates.
-At the end it prints the counts, which must match the README.
-Needs .env (see .env.example) and pip install -r requirements.txt.
 """
 import json
 import sys
@@ -21,6 +14,7 @@ LOAD_DIR = ROOT / "import_files"
 
 
 def load_mongo():
+    """Drop the three collections and insert the documents in import_files/mongo/."""
     db = mongo_db()
     print(f"MongoDB ({db.name}):")
     for collection in ("municipios", "especialidades", "centros"):
@@ -31,6 +25,7 @@ def load_mongo():
 
 
 def load_neo4j(data):
+    """Create the constraints and run 02_carga.cypher with the data from the CSV files."""
     driver, database = neo4j_driver()
     print(f"Neo4j ({database}):")
     with driver.session(database=database) as s:
@@ -40,6 +35,7 @@ def load_neo4j(data):
         params = neo4j_params(data)
         text = (LOAD_DIR / "neo4j" / "02_carga.cypher").read_text(encoding="utf-8")
         code = "\n".join(line for line in text.splitlines() if not line.strip().startswith("//"))
+        # The driver runs one query at a time, so the file is split by ";"
         for query in code.split(";"):
             if query.strip():
                 s.run(query, params).consume()
@@ -51,6 +47,7 @@ def load_neo4j(data):
 
 
 def main():
+    """Load both databases, or only the one given as an argument."""
     args = set(sys.argv[1:])
     do_mongo = "--neo4j" not in args or "--mongo" in args
     do_neo4j = "--mongo" not in args or "--neo4j" in args

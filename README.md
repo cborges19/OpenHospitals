@@ -5,7 +5,7 @@
 ## How it works, in one line
 **`data/*.csv` (by hand, from the sources) → `src/prepare_data.py` → `import_files/` (what is imported into MongoDB and Neo4j).**
 
-There are no automatic downloads or scraping. The data was copied by hand from the official Spanish sources, and every row has its link (`fuente_url`) and the date it was checked (`fecha_consulta`). Which link each value comes from and what was decided by hand: [`data/sources/sources.md`](data/sources/sources.md).
+There are no automatic downloads or scraping. The data was copied by hand from the official Spanish sources. Links and offers have their source link (`fuente_url`) and the date it was checked (`fecha_consulta`) in every row. Which link each value comes from and what was decided by hand: [`data/sources/sources.md`](data/sources/sources.md).
 
 ## Structure
 ```
@@ -49,20 +49,26 @@ queries/                        queries on the loaded data (written by hand)
 ```
 **Rule:** files marked as *generated* are never edited by hand. Change the CSV in `data/` and run the script again.
 
+## Get the code
+```bash
+git clone https://github.com/cborges19/OpenHospitals.git
+cd OpenHospitals
+```
+
 ## Requirements
 - **Python 3**. Nothing else is needed to generate `import_files/`.
 - **MongoDB**: Atlas + Compass.
 - **Neo4j**: Aura (free tier) or Neo4j Desktop/Browser.
 
 ### Environment with credentials (optional for loading, required for the combined queries)
-The combined queries use MongoDB and Neo4j from Python, so it needs to connect to your databases. Set it up once:
+The combined queries use MongoDB and Neo4j from Python, so they need to connect to your databases. Set it up once:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env               # then fill in .env
 ```
-`.env` is filled in **only once** (after that, no command asks for credentials):
+`.env` is filled in **only once** (after that, no command asks for credentials). Activate `.venv` again in every new terminal before running the `python` commands.
 
 | Variable | Where it comes from |
 |---|---|
@@ -126,6 +132,8 @@ python src/load_db.py --neo4j    # Neo4j only
 ```
 It asks for no credentials and does not need `mongoimport`: everything is read from `.env`. It recreates the 3 MongoDB collections from the JSON files in `import_files/mongo/` and, in Neo4j, creates the constraints and runs `02_carga.cypher`, passing the same data that `parametros.cypher` holds. At the end it prints the counts, which must match the next section.
 
+Neo4j is not emptied first: if you removed rows from a CSV, run `MATCH (n) DETACH DELETE n;` in Aura before loading again.
+
 ## 3. Checking the load
 - **MongoDB**: 16 `centros`, 5 `municipios`, 19 `especialidades`.
 
@@ -136,10 +144,11 @@ In Neo4j, when running `03_recuentos.cypher` (or at the end of `load_db.py`):
 - **Summary**: 5 hospitals with a linked centre, 9 medical and 9 surgical specialties, 17 specialties in 3 or more hospitals, 6 hospitals with both areas, 5 municipalities.
 
 ## 4. Queries
-The files in `queries/` are run after loading the data. Each section has a comment saying what it must answer.
-- **MongoDB**: open the **mongosh** console in Compass (`>_` at the bottom), run `use OpenHospitals` (or your `MONGO_DB`), and paste the file or one section of it. No installation is needed.
+The files in `queries/` are run after loading the data. Each section has a comment saying what it answers.
+- **MongoDB**: open the **mongosh** console in Compass (`>_` at the bottom), run `use OpenHospitals` (or your `MONGO_DB`), and paste the file or one section of it. In `02_queries.js` and `03_aggregations.js`, paste one block at a time: Compass only shows the last result. No installation is needed.
 - **Neo4j**: paste the queries in Aura (**Studio → Query**) or Neo4j Browser.
 - `01_crud.js` works on copies (`centros_copia` and `especialidades_copia`), created at the start and dropped at the end, so the loaded data is never changed.
+- `04_indexes.js` creates the indexes on `centros`. It also creates a temporary collection of 50,000 test documents and drops it at the end.
 - Indexes are lost when `load_db.py` reloads the collections: run `04_indexes.js` again after a reload.
 
 ## 5. Combined MongoDB + Neo4j query
@@ -152,13 +161,8 @@ python src/combined_query.py --specialty ESP_CARDIOLOGIA --area medica --municip
 ```
 
 - `--demo` runs, in order, the three cases documented in the report, with no other arguments: Dermatology (`ESP_DERMATOLOGIA`), surgical area, Madrid (8 centres found, 3 more outside Madrid); Cardiology (`ESP_CARDIOLOGIA`), medical area, Usera district (2 centres, 11 more outside the district); and Cardiology, medical area, Villaverde district (0 centres, 13 more where it is recorded).
-- A single search takes `--specialty` (the normalised id from `data/especialidades.csv`, e.g. `ESP_CARDIOLOGIA`), `--area medica|quirurgica` and one place: `--municipality` (Madrid, Getafe, Móstoles, Alcalá de Henares or Colmenar Viejo) or `--district` (a district of Madrid, e.g. Usera), not both. If the specialty, municipality or district does not exist in the data, the script stops and says so instead of returning an empty list.
-- CEPs do not publish an area, so a CEP is included when the specialty is recorded at the centre itself and its area is shown as not published. The area is never inherited from its linked hospital, just as the offer is not. La Paz does not publish areas either: its medical/surgical split was assigned by the group.
+- A single search takes `--specialty` (the normalised id from `data/especialidades.csv`, e.g. `ESP_CARDIOLOGIA`), `--area medica|quirurgica` and, optionally, one place: `--municipality` (Madrid, Getafe, Móstoles, Alcalá de Henares or Colmenar Viejo) or `--district` (a district of Madrid, e.g. Usera), not both. Without a place it searches all the centres in the catalogue. If the specialty, municipality or district does not exist in the data, the script stops and says so instead of returning an empty list.
+- CEPs do not publish an area, so a CEP is included when the specialty is recorded at the centre itself and the reference area of that specialty (`area_referencia` in `especialidades`) is the requested one or `variable`; its area is shown as not published. The area is never inherited from its linked hospital, just as the offer is not. La Paz does not publish areas either: its medical/surgical split was assigned by the group.
 - No results in a place does not mean the service does not exist there: it may not be published, or could not be checked for that centre. The query is informative only, not a medical indication or a referral route.
 
-## Rules
-- Hospital offer ≠ CEP offer: `oferta_cep.csv` only contains what is recorded for the centre itself (F01 register), never inherited from the hospital.
-- Specialty ≠ activity (an arrhythmia clinic is Cardiology).
-- Administrative link (`VINCULADO_A`) ≠ service offered (`OFRECE`).
-- Test CRUD on a copy (`centros_copia`), never on the loaded collections.
-- Discrepancies between sources (section 4 of `sources.md`) go in the report.
+

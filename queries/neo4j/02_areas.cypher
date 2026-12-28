@@ -1,25 +1,23 @@
-// Queries on the medical and surgical areas (OFRECE relationships with the area property).
-// Run in Aura (Studio -> Query) or Neo4j Browser after loading the data.
+// Queries on the medical and surgical areas.
 
-// 1a. Hospitals that publish a given specialty in the medical area.
+// 1a. Hospitals that publish a given specialty in the medical area
 MATCH (h:Hospital)-[o:OFRECE {area: "medica"}]->(e:Especialidad {id: "ESP_DERMATOLOGIA"})
 RETURN e.nombre AS especialidad, o.area AS area, h.nombre AS hospital
 ORDER BY hospital;
 
-// 1b. Hospitals that publish the same specialty in the surgical area.
+// 1b. Hospitals that publish the same specialty in the surgical area
 MATCH (h:Hospital)-[o:OFRECE {area: "quirurgica"}]->(e:Especialidad {id: "ESP_DERMATOLOGIA"})
 RETURN e.nombre AS especialidad, o.area AS area, h.nombre AS hospital
 ORDER BY hospital;
 
-// 2. Specialties offered in two or more hospitals, and which hospitals they are.
+// 2. Specialties offered in two or more hospitals, and which hospitals they are
 MATCH (h:Hospital)-[:OFRECE]->(e:Especialidad)
 WITH e, count(DISTINCT h) AS num_hospitales, collect(DISTINCT h.nombre) AS hospitales
 WHERE num_hospitales >= 2
 RETURN e.nombre AS especialidad, num_hospitales, hospitales
 ORDER BY num_hospitales DESC, especialidad;
 
-// 3. Pairs of hospitals that share at least one medical and one surgical specialty.
-// h1.id < h2.id avoids repeated pairs. A specialty only counts if both publish it in the same area.
+// 3. Pairs of hospitals that share a medical and a surgical specialty, published in the same area by both
 MATCH (h1:Hospital)-[o1:OFRECE]->(e:Especialidad)<-[o2:OFRECE]-(h2:Hospital)
 WHERE h1.id < h2.id AND o1.area = o2.area
 WITH h1, h2,

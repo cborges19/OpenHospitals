@@ -1,4 +1,3 @@
-# Only needed to connect with credentials (src/load_db.py and the combined query scripts).
-# src/prepare_data.py needs nothing but Python 3.
+# Only needed to connect to the databases; src/prepare_data.py needs just Python 3
 pymongo>=4.6
 neo4j>=5.20

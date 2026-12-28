@@ -1,9 +1,6 @@
 // Aggregation pipelines on the loaded collections.
-// Run in the mongosh console of Compass, with your database selected (use OpenHospitals, the name in MONGO_DB).
-// In Compass only the result of the last statement is shown: paste one block at a time.
 
-// ---------------------------------------------------------------- 1
-// Number of hospitals and specialty centres per municipality, in separate columns.
+// 1. Number of hospitals and specialty centres per municipality
 db.centros.aggregate([
   { $group: {
       _id: "$ubicacion.municipio",
@@ -13,10 +10,7 @@ db.centros.aggregate([
   { $sort: { _id: 1 } }
 ]);
 
-// ---------------------------------------------------------------- 2
-// Number of specialty centres linked to each hospital. It starts from the hospitals,
-// so a hospital without centres also appears (with 0), and it counts distinct centre IDs,
-// so a centre is never counted twice.
+// 2. Number of distinct specialty centres linked to each hospital, including hospitals with none
 db.centros.aggregate([
   { $match: { tipo: "HOSPITAL" } },
   { $lookup: { from: "centros", localField: "_id", foreignField: "hospitales_vinculados.hosp_id", as: "vinculados" } },
@@ -24,8 +18,7 @@ db.centros.aggregate([
   { $sort: { centros_vinculados: -1, hospital: 1 } }
 ]);
 
-// ---------------------------------------------------------------- 3
-// Number of distinct specialties per area (medical/surgical) in each hospital.
+// 3. Number of distinct medical and surgical specialties in each hospital
 db.centros.aggregate([
   { $match: { tipo: "HOSPITAL" } },
   { $unwind: "$oferta" },
@@ -38,8 +31,7 @@ db.centros.aggregate([
   { $sort: { hospital: 1 } }
 ]);
 
-// ---------------------------------------------------------------- 4
-// Specialties present in the most hospitals: number of distinct hospitals per specialty.
+// 4. Specialties present in the most hospitals
 db.centros.aggregate([
   { $match: { tipo: "HOSPITAL" } },
   { $unwind: "$oferta" },
@@ -48,9 +40,7 @@ db.centros.aggregate([
   { $sort: { num_hospitales: -1, especialidad: 1 } }
 ]);
 
-// ---------------------------------------------------------------- 5
-// Distinct specialties are not the same as specialty-centre associations:
-// one specialty offered by 10 centres is 1 distinct specialty and 10 associations.
+// 5. Distinct specialties and specialty-centre associations: one specialty in 10 centres is 10 associations
 db.centros.aggregate([
   { $unwind: "$oferta" },
   { $group: { _id: null, asociaciones: { $sum: 1 }, especialidades: { $addToSet: "$oferta.esp_id" } } },

@@ -1,16 +1,6 @@
-"""Prepare the load files from the CSV files in data/.
+"""Check the CSV files in data/ and generate import_files/ from them.
 
     python3 src/prepare_data.py
-
-1. Read the 8 CSV files in data/ (filled in by hand, see data/sources/sources.md).
-2. Check them: duplicate IDs, references between files, specialties written twice,
-   repeated offer rows, areas other than medical/surgical and missing sources. If there is an error, nothing is written.
-3. Print a summary of counts and write the load files (do not edit them by hand):
-     import_files/mongo/centros.json, municipios.json, especialidades.json
-     import_files/neo4j/parametros.cypher  (data for the hand-written 02_carga.cypher)
-
-It does not connect to any database: src/load_db.py does the load. Standard library only.
-Code is in English; the data (columns, MongoDB fields, Neo4j labels) stays in Spanish.
 """
 import csv
 import json
@@ -21,17 +11,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 LOAD_DIR = ROOT / "import_files"
-MADRID = "28079"  # INE code of the city of Madrid, the only municipality with districts
+MADRID = "28079"  # INE code, the only municipality with districts
 
-
-# ---------------------------------------------------------------- 1. read
 
 def read_csv(name):
+    """Rows of a CSV file in data/ as dictionaries, without extra spaces."""
     with open(DATA_DIR / name, encoding="utf-8-sig", newline="") as f:
         return [{k: (v or "").strip() for k, v in row.items()} for row in csv.DictReader(f)]
 
 
 def read_data():
+    """Read all the CSV files into one dictionary."""
     d = {
         "hospitals": read_csv("hospitales.csv"),
         "ceps": read_csv("centros_especialidades.csv"),
@@ -42,7 +32,7 @@ def read_data():
         "municipalities": {m["cod_ine"]: m["nombre"] for m in read_csv("municipios.csv")},
         "districts": {x["cod_distrito"].zfill(2): x["nombre"] for x in read_csv("distritos_madrid.csv")},
     }
-    # Common "id" field for hospitals and CEPs, and two-digit district code
+    # Same "id" field for hospitals and CEPs, and two-digit district codes
     for h in d["hospitals"]:
         h["id"] = h["hosp_id"]
     for c in d["ceps"]:
@@ -52,8 +42,6 @@ def read_data():
     return d
 
 
-# ---------------------------------------------------------------- 2. check
-
 def plain(text):
     """Lower case without accents, to find a specialty written twice."""
     text = unicodedata.normalize("NFKD", text.lower())
@@ -61,7 +49,7 @@ def plain(text):
 
 
 def check(d):
-    """Return the list of errors (empty if the data is consistent)."""
+    """List of errors, empty if the data is consistent."""
     errors = []
     hosp_ids = [h["id"] for h in d["hospitals"]]
     cep_ids = [c["id"] for c in d["ceps"]]
@@ -103,7 +91,7 @@ def check(d):
 
 
 def summary(d):
-    """Counts that describe the data set, as (label, value)."""
+    """Counts of the data set, as (label, value)."""
     offer = d["hospital_offer"]
     medical = {o["esp_id"] for o in offer if o["area_publicada"] == "medica"}
     surgical = {o["esp_id"] for o in offer if o["area_publicada"] == "quirurgica"}
@@ -126,12 +114,12 @@ def summary(d):
     ]
 
 
-# ---------------------------------------------------------------- 3. MongoDB documents
-
 def mongo_documents(d):
+    """Build the documents of centros, municipios and especialidades."""
     spec_name = {e["esp_id"]: e["nombre_normalizado"] for e in d["specialties"]}
 
     def location(c):
+        """Address and municipality of a centre, with its district if it is in Madrid."""
         loc = {"cod_ine": c["cod_ine"], "municipio": d["municipalities"][c["cod_ine"]],
                "direccion": c["direccion"], "cp": c["cp"]}
         if c["cod_ine"] == MADRID:
@@ -139,6 +127,7 @@ def mongo_documents(d):
         return loc
 
     def sources(c):
+        """Official pages and records the centre was taken from."""
         out = [{"tipo": "ficha_comunidad_madrid",
                 "url": f"https://www.comunidad.madrid/centros/{c['slug_centros']}",
                 "fecha": c["fecha_consulta"]}]
@@ -147,6 +136,7 @@ def mongo_documents(d):
         return out
 
     def offer_item(o, extra):
+        """One specialty in the offer of a centre; extra holds the area or the type of evidence."""
         return {"esp_id": o["esp_id"], "especialidad": spec_name[o["esp_id"]], **extra,
                 "nombre_publicado": o["nombre_publicado"], "fuente_url": o["fuente_url"],
                 "fecha_consulta": o["fecha_consulta"]}
@@ -189,11 +179,10 @@ def mongo_documents(d):
     return centres, municipalities, specialties
 
 
-# ---------------------------------------------------------------- 3. Neo4j parameters
-
 def neo4j_params(d):
-    """Data for the hand-written queries in import_files/neo4j/02_carga.cypher ($municipios, ...)."""
+    """Parameters used by import_files/neo4j/02_carga.cypher."""
     def centre(c):
+        """Fields shared by hospitals and CEPs in the graph."""
         return {"id": c["id"], "nombre": c["nombre_oficial"], "regcess_id": c["regcess_id"] or None,
                 "cod_ine": c["cod_ine"], "distrito": f"{MADRID}-{c['cod_distrito']}" if c["cod_ine"] == MADRID else None}
 
@@ -213,7 +202,7 @@ def neo4j_params(d):
 
 
 def to_cypher(value):
-    """Python value as a Cypher literal, on one line (cypher-shell needs each :param on one line)."""
+    """Python value as a Cypher literal, on one line as :param requires."""
     if isinstance(value, dict):
         return "{" + ", ".join(f"{k}: {to_cypher(v)}" for k, v in value.items()) + "}"
     if isinstance(value, list):
@@ -224,20 +213,21 @@ def to_cypher(value):
 
 
 def parameters_script(d):
+    """Text of parametros.cypher, with one :param line for each list of data."""
     lines = ["// GENERATED by src/prepare_data.py from data/*.csv: do not edit by hand.",
              "// Manual load: paste this file before 02_carga.cypher.", ""]
     lines += [f":param {name} => {to_cypher(rows)};" for name, rows in neo4j_params(d).items()]
     return "\n".join(lines) + "\n"
 
 
-# ---------------------------------------------------------------- main
-
 def write_json(name, data):
+    """Write a list of documents to import_files/mongo/."""
     path = LOAD_DIR / "mongo" / name
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
+    """Check the data, print the summary and write the load files, or only list the errors."""
     d = read_data()
 
     errors = check(d)

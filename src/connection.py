@@ -1,12 +1,4 @@
-"""MongoDB and Neo4j connection using the credentials in .env.
-
-Used by src/load_db.py and the combined MongoDB + Neo4j query scripts. Credentials are read from the .env file at
-the project root (see .env.example) or from environment variables with the same names, so
-they never have to be typed on each run or written into the code.
-
-MongoDB: the URI is built from MONGO_HOST, MONGO_USER and MONGO_PASSWORD. User and password
-are URL-encoded, so a password containing @, /, : or % does not break the connection.
-"""
+"""MongoDB and Neo4j connections with the credentials in .env (see .env.example)."""
 import os
 import sys
 from pathlib import Path
@@ -17,6 +9,7 @@ HINT = "Fill in .env (copy .env.example if it does not exist). Credentials are r
 
 
 def _read_env_file():
+    """Load the variables in .env, without replacing those already set in the environment."""
     path = ROOT / ".env"
     if not path.exists():
         return
@@ -26,12 +19,14 @@ def _read_env_file():
             continue
         key, value = line.split("=", 1)
         value = value.strip()
+        # Remove the quotes around the value
         if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
             value = value[1:-1]
         os.environ.setdefault(key.strip(), value)
 
 
 def _setting(name, default=None, required=True):
+    """Value of a setting; stops with a message if it is missing or still a placeholder."""
     _read_env_file()
     value = os.environ.get(name, "").strip() or default
     if required and not value:
@@ -42,7 +37,7 @@ def _setting(name, default=None, required=True):
 
 
 def mongo_uri():
-    """MongoDB URI built from .env (never print it: it contains the password)."""
+    """MongoDB URI built from .env. It contains the password: never print it."""
     host = _setting("MONGO_HOST")
     if host.startswith(("mongodb+srv://", "mongodb://")):
         sys.exit("MONGO_HOST is only the server, without mongodb+srv:// or the user "
@@ -56,7 +51,7 @@ def mongo_uri():
 
 
 def mongo_db():
-    """Return the MongoDB database (after checking that the server answers)."""
+    """MongoDB database, after checking that the server answers."""
     try:
         from pymongo import MongoClient
         from pymongo.errors import PyMongoError
@@ -72,7 +67,7 @@ def mongo_db():
 
 
 def neo4j_driver():
-    """Return (driver, database_name) for Neo4j (after checking that the server answers)."""
+    """Neo4j driver and database name, after checking that the server answers."""
     try:
         from neo4j import GraphDatabase
         from neo4j.exceptions import AuthError, Neo4jError, ServiceUnavailable
